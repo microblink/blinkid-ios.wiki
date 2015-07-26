@@ -6,6 +6,21 @@ This wiki contains integration documentation, guides and tips on how to successf
 
 In your next steps:
 
-1. [Generate](https://microblink.com/login?url=/customer/generatedemolicence) a **free demo license key** to start using the SDK in your app (registration required)
+1. Read the ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+
+2. Know more about [obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) in general.
+
+3. Jump directly to using different recognizers:
+    - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
+    
+4. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
+
+5. Learn about [Direct Processing API](https://github.com/BlinkID/blinkid-ios/wiki/Direct-processing-API) which you can use to process UIImage objects directly, without using camera management in the SDK.
+
+6. Dive into the [comprehensive documentation](http://cocoadocs.org/docsets/PPBlinkID/) of all APIs available in PDF417.mobi SDK
+
+7. If you're upgrading from older SDK versions, check out the [Transition guide](https://github.com/BlinkID/blinkid-ios/wiki/Transition-guide)
+
+8. [Generate](https://microblink.com/login?url=/customer/generatedemolicence) a **free demo license key** to start using the SDK in your app (registration required)
 
 For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).
