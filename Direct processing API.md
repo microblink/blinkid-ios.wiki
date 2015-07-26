@@ -78,6 +78,7 @@ Initialization consists of a method which creates PPCoordinator object, which is
 
     return coordinator;
 }
+
 - (IBAction)takePhoto:(id)sender {
     NSLog(@"Take photo!");
 
@@ -140,7 +141,7 @@ Initialization consists of a method which creates PPCoordinator object, which is
 
 ### 4. Registering for scanning events
 
-The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started)
+The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
 
 ### Conclusion
 
