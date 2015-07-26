@@ -2,7 +2,7 @@
 
 This Quick Start guide will get you up and performing scanning as quickly as possible. All steps described in this guide are required for the integration.
 
-This guide sets up basic Machine readable zone (MRZ) and US Driver's license scanning functionality. It closely follows the blinkid-sample app. We highly recommend you try to run the sample app. The sample app should compile and run on your device, and in the iOS Simulator. 
+This guide sets up basic Machine readable travel document (MRTD) and US Driver's license (USDL) scanning functionality. It closely follows the BlinkId-sample app. We highly recommend you try to run the sample app. The sample app should compile and run on your device, and in the iOS Simulator. 
 
 The source code of the sample app can be used as the reference during the integration.
 
@@ -10,7 +10,7 @@ The source code of the sample app can be used as the reference during the integr
     
 #### Integration without CocoaPods
 
-- [Download](https://github.com/BlinkID/blinkid-ios/archive/devel.zip) BlinkID SDK to your filesystem, or clone this git repository. Do that by running:
+- [Download](https://github.com/BlinkID/blinkid-ios/archive/master.zip) BlinkID SDK to your filesystem, or clone this git repository. Do that by running:
 
 ```shell
 git clone git@github.com:BlinkID/blinkid-ios.git
@@ -165,12 +165,6 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
             title = @"USDL";
             message = [usdlResult description];
         }
-        if ([result isKindOfClass:[PPUkdlRecognizerResult class]]) {
-            PPUkdlRecognizerResult* ukdlResult = (PPUkdlRecognizerResult*)result;
-            title = @"UKDL";
-            message = [ukdlResult description];
-        }
-
     };
 
     // present the alert view with scanned results
