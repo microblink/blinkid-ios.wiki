@@ -184,4 +184,13 @@ With this performed, you've successfully integrated the scanning functionality i
 
 For next steps, you will either want to:
 
+1. Know more about [obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) in general.
+
+2. Jump directly to using different recognizers:
+    - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
+    
+3. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
+
+4. Learn about [Direct Processing API](https://github.com/BlinkID/blinkid-ios/wiki/Direct-processing-API) which you can use to process UIImage objects directly, without using camera management in the SDK.
+
 For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).
