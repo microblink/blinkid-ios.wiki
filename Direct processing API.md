@@ -24,6 +24,7 @@ To initiate the scanning process, first decide where in your app you want to add
 
 Initialization consists of a method which creates PPCoordinator object, which is the same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
 
+```objective-c
 /**
  * Method allocates and initializes the Scanning coordinator object.
  * Coordinator is initialized with settings for scanning
@@ -34,9 +35,49 @@ Initialization consists of a method which creates PPCoordinator object, which is
  */
 - (PPCoordinator *)coordinatorWithError:(NSError**)error {
 
-        // Use the implementation from Getting started guide!
-}
+    /** 0. Check if scanning is supported */
 
+    if ([PPCoordinator isScanningUnsupported:error]) {
+        return nil;
+    }
+
+
+    /** 1. Initialize the Scanning settings */
+
+    // Initialize the scanner settings object. This initialize settings with all default values.
+    PPSettings *settings = [[PPSettings alloc] init];
+
+
+    /** 2. Setup the license key */
+
+    // Visit www.microblink.com to get the license key for your app
+    settings.licenseSettings.licenseKey = @"Enter license key here";
+
+
+    /**
+     * 3. Set up what is being scanned. See detailed guides for specific use cases.
+     * Here's an example for initializing MRTD and USDL scanning
+     */
+
+    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
+    PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+
+    // Add MRTD Recognizer setting to a list of used recognizer settings
+    [settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
+
+    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
+    PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
+
+    // Add USDL Recognizer setting to a list of used recognizer settings
+    [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+
+
+    /** 4. Initialize the Scanning Coordinator object */
+
+    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+
+    return coordinator;
+}
 - (IBAction)takePhoto:(id)sender {
     NSLog(@"Take photo!");
 
@@ -69,7 +110,6 @@ Initialization consists of a method which creates PPCoordinator object, which is
     cameraUI.allowsEditing = NO;
 
     // Shows default camera control overlay over camera preview.
-    // TODO: set this to NO and provide custom overlay
     cameraUI.showsCameraControls = YES;
 
     // set delegate
@@ -101,7 +141,6 @@ Initialization consists of a method which creates PPCoordinator object, which is
 ### 4. Registering for scanning events
 
 The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started)
-
 
 ### Conclusion
 
