@@ -1,6 +1,6 @@
 ## Keys for obtaining US Driver's license data
 
-Back to [Using USDL recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-USDL-recognizer).
+Back to [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer).
 
 Standard for US Driver's Licenses defines 9 different barcode standards (AAMVA versions) with over 80 different fields encoded inside a barcode. Some fields exist on all barcode standards, other exist only on some. To standardize the API, we have structured the fields in the following sections:
 

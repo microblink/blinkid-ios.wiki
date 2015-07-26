@@ -22,8 +22,6 @@ The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/
 	
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
-Initialization consists of a method which creates PPCoordinator object, which is the same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
-
 ```objective-c
 /**
  * Method allocates and initializes the Scanning coordinator object.
