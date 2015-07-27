@@ -11,7 +11,9 @@ In your next steps:
 2. Know more about [obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) in general.
 
 3. Jump directly to using different recognizers:
+    - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer) for scanning Machine readable travel documents like passports, visas and ID cards
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
+    - [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer) for scanning and parsing UK Driving Licenses
     
 4. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
 
