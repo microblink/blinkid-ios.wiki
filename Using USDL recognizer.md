@@ -13,10 +13,21 @@ Below is the sample source code which initializes the scanning for US driver's l
 ```objective-c
 // 3. ************* Setup Scan Settings **************/
 
-// To specify we want to perform USDL scanning, initialize the USDL recognizer settings
+// To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
 PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
 
-// Add USDLRecognizer setting to a list of used recognizer settings
+// Set this to YES to scan even barcode not compliant with standards
+// For example, malformed PDF417 barcodes which were incorrectly encoded
+// Use only if necessary because it slows down the recognition process
+// Default: NO
+usdlRecognizerSettings.scanUncertain = NO;
+
+// Set this to YES to scan barcodes which don't have quiet zone (white area) around it
+// Use only if necessary because it slows down the recognition process
+// Default: NO
+usdlRecognizerSettings.allowNullQuietZone = NO;
+
+// Add USDL Recognizer setting to a list of used recognizer settings
 [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
 ```
 
