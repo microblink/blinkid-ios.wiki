@@ -2,7 +2,7 @@
 
 If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
-Here we explain how to use MRTD recognizer, it's seacttings class `PPMrtdRecognizerSettings`, and result class `PPMrtdRecognizerResult` to personal ID information from scanned travel document.
+Here we explain how to use MRTD recognizer, it's settings class `PPMrtdRecognizerSettings`, and result class `PPMrtdRecognizerResult` to obtain personal ID information from scanned travel document.
 
 Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
 
@@ -11,6 +11,10 @@ Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Ge
 Below is the sample source code which initializes the scanning for MRTD documents
 
 ```objective-c
+
+// To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
+PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+    
 /**
  * Region of the image which will be OCR-ed.
  *
