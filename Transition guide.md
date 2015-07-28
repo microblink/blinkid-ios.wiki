@@ -1,3 +1,25 @@
+### Transition to 1.0.0
+
+- If you're using direct API, just delete all calls to `PPCoordinator initializeRecognizers` and `PPCoordinator terminateRecognizers`. These calls are now performed internally
+
+- `rotatedImage` property of `PPImageMetadata` no longer exists. Use `image` property instead, it correctly handles rotation.
+
+- `PPApp` class is no longer a part of the API. 
+
+- `PPMetadataSettings` was cleaned up - use the alternative names provided listed in the header file. 
+
+## 0.9.6
+
+- No changes
+
+## 0.9.5
+
+- No changes
+
+## 0.9.4
+
+- No changes
+
 ### Transition to 0.9.3
 
 - This version uses a new license key format. If you had a license key generated prior to v0.9.3, contact us so we can regenerate the lincense key for you.
