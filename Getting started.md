@@ -41,13 +41,17 @@ git clone git@github.com:BlinkID/blinkid-ios.git
         
 - Copy MicroBlink.embeddedframework to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead "Create folder references" options.
+- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
 	- libc++.dylib
+	- libiconv.dylib
+	- AVFoundation.framework
+	- AudioToolbox.framework
+	- CoreMedia.framework
 
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/02%20-%20Add%20Libraries.jpg)
 	
