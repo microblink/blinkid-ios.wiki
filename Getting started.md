@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '6.0'
-pod 'PPBlinkID', '~> 1.0.0'
+pod 'PPBlinkID', '~> 1.0.1'
 ```
 
 - Install the dependencies in your project:
