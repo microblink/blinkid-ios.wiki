@@ -23,9 +23,9 @@ PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings al
 usdlRecognizerSettings.scanUncertain = NO;
 
 // Set this to YES to scan barcodes which don't have quiet zone (white area) around it
-// Use only if necessary because it slows down the recognition process
-// Default: NO
-usdlRecognizerSettings.allowNullQuietZone = NO;
+// Disable if you need a slight speed boost
+// Default: YES
+usdlRecognizerSettings.allowNullQuietZone = YES;
 
 // Add USDL Recognizer setting to a list of used recognizer settings
 [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
