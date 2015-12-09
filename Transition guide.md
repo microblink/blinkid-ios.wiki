@@ -1,3 +1,7 @@
+## 1.1.1
+
+- Renamed `PPUkdlRecognizerResult`'s property `ownerAdress` to `ownerAddress` (fixed typo)
+
 ## 1.1.0
 
 - No backwards incompatible changes. See Release notes for new features.
