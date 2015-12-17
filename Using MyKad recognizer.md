@@ -8,7 +8,7 @@ Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Ge
 
 ### Initializing the scanning of MyKad (Malysian ID) documents
 
-Below is the sample source code which initializes the scanning for UK driver's licenses.
+Below is the sample source code which initializes the scanning for Malaysian ID documents.
 
 ```objective-c
 // 3. ************* Setup Scan Settings **************/
@@ -16,7 +16,7 @@ Below is the sample source code which initializes the scanning for UK driver's l
 // To specify we want to perform MyKad (Malysian ID document) recognition, initialize the MyKad recognizer settings
 PPMyKadRecognizerSettings *mykadRecognizerSettings = [[PPMyKadRecognizerSettings alloc] init];
 
-// Add UKDL Recognizer setting to a list of used recognizer settings
+// Add MyKad Recognizer setting to a list of used recognizer settings
 [settings.scanSettings addRecognizerSettings:mykadRecognizerSettings];
 ```
 
