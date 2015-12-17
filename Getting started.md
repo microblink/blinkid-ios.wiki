@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '6.0'
-pod 'PPBlinkID', '~> 1.1.0'
+pod 'PPBlinkID', '~> 1.2.0'
 ```
 
 - Install the dependencies in your project:
@@ -47,8 +47,9 @@ git clone git@github.com:BlinkID/blinkid-ios.git
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
-	- libc++.dylib
-	- libiconv.dylib
+	- libc++.tbd
+	- libiconv.tbd
+	- Accelerate.framework
 	- AVFoundation.framework
 	- AudioToolbox.framework
 	- CoreMedia.framework
@@ -217,6 +218,7 @@ For next steps, you will either want to:
     - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer) for scanning Machine readable travel documents like passports, visas and ID cards
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
     - [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer) for scanning UK Driving Licenses
+    - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer) for scanning Malaysian ID documents
     
 3. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
 

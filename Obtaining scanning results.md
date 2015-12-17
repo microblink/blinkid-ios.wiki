@@ -92,7 +92,8 @@ When you know the exact type of the result, use it's properties and methods to c
 MicroBlink's scanning library allows many different Recognizers to be used in the scanning process. Here we provide a complete list, with a link to detailed guide.
 
 | Guide                                                                         | RecognizerSettings             | RecognizerResult               |
-|:------------------------------------------------------------------------------|:------------------------------:|:-----------------------------:|
-| [**Scanning MRTD documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer)                        | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
+|:------------------------------------------------------------------------------|:------------------------------:|:------------------------------:|
+| [**Scanning MRTD documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer)                        | PPMrtdRecognizerSettings       | PPMrtdRecognizerResult         |
 | [**Scanning and parsing US drivers licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer)       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
 | [**Scanning UK driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
+| [**Scanning Malaysian ID documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer)               | PPMyKadRecognizerSettings      | PPMyKadRecognizerResult        |
