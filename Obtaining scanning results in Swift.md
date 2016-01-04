@@ -1,4 +1,4 @@
-In this guide you will find out how to tell the scanning library **what** you want to scan, and how to collect subsequent **scanning results**. This guide assumes you completed ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+In this guide you will find out how to tell the scanning library **what** you want to scan, and how to collect subsequent **scanning results**. This guide assumes you completed ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift).
 
 While performing the initial integration in ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift), you completed three important steps: 
 - a) initializing the scanning process (step 3. in Getting started)

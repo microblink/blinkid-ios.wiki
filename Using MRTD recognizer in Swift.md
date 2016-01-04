@@ -1,10 +1,10 @@
 > MRTD recognizer is used for scanning and parsing Machine readable travel documents. Typical MRTDs are passports, visas, ID cards - They can be recognized by two or three lines of monospace text, which contains all personal information.
 
-If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
+If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results-in-Swift) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
 Here we explain how to use MRTD recognizer, it's settings class `PPMrtdRecognizerSettings`, and result class `PPMrtdRecognizerResult` to obtain personal ID information from scanned travel document.
 
-Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift).
 
 ### Initializing the scanning of MRTD documents
 
@@ -106,7 +106,7 @@ func scanningViewController(scanningViewController: UIViewController!, didOutput
             print("Date of birth: %@\n",mrtdResult.dateOfBirth())
 
             // for Date of birth, use nationality method
-            print(@"Nationality: %@\n",mrtdResult.nationality())
+            print("Nationality: %@\n",mrtdResult.nationality())
 
             // for Date of birth, use sex method
             print("Sex: %@\n",mrtdResult.sex())

@@ -1,10 +1,10 @@
 > UKDL recognizer is responsible for scanning, decoding and parsing front side of UK Driving licenses - UKDLs
 
-If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
+If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results-in-Swift) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
 Here we explain how to use UKDL recognizer, it's settings class `PPUkdlRecognizerSettings`, and result class `PPUkdlRecognizerResult` to obtain Driver's license information from the scanning results.
 
-Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift).
 
 ### Initializing the scanning of UK driver's licenses
 

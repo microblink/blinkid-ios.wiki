@@ -68,72 +68,72 @@ import MicroBlink
 	
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
-```objective-c
-    func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
+```swift
+func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
 
-        /** 0. Check if scanning is supported */
+    /** 0. Check if scanning is supported */
 
-        if (PPCoordinator.isScanningUnsupported(error)) {
-            return nil;
-        }
-
-
-        /** 1. Initialize the Scanning settings */
-
-         // Initialize the scanner settings object. This initialize settings with all default values.
-        let settings: PPSettings = PPSettings()
-
-
-        /** 2. Setup the license key */
-
-        // Visit www.microblink.com to get the license key for your app
-        settings.licenseSettings.licenseKey = "N7E2CVWA-53NU6P42-4R5PPORH-EG4IDJLM-2DYMTRYX-YYID4OQ4-QQGZRDLH-PL22BO5S"
-
-
-        /**
-        * 3. Set up what is being scanned. See detailed guides for specific use cases.
-        * Here's an example for initializing MRTD and USDL scanning
-        */
-
-        // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-        let mrtdRecognizerSettings = PPMrtdRecognizerSettings()
-
-        // Add MRTD Recognizer setting to a list of used recognizer settings
-        settings.scanSettings.addRecognizerSettings(mrtdRecognizerSettings)
-
-        // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-        let usdlRecognizerSettings = PPUsdlRecognizerSettings()
-
-        // Add USDL Recognizer setting to a list of used recognizer settings
-        settings.scanSettings.addRecognizerSettings(usdlRecognizerSettings)
-
-
-        /** 4. Initialize the Scanning Coordinator object */
-
-        let coordinator: PPCoordinator = PPCoordinator(settings: settings)
-
-        return coordinator
+    if (PPCoordinator.isScanningUnsupported(error)) {
+        return nil;
     }
 
-    @IBAction func didTapScan(sender: AnyObject) {
 
-        /** Instantiate the scanning coordinator */
-        let error: NSErrorPointer = nil
-        let coordinator:PPCoordinator?=self.coordinatorWithError(error)
+    /** 1. Initialize the Scanning settings */
 
-        /** If scanning isn't supported, present an error */
-        if coordinator == nil {
-            let messageString: String = (error.memory?.localizedDescription) ?? ""
-            UIAlertView(title: "Warning", message: messageString, delegate: nil, cancelButtonTitle: "Ok").show()
-            return
-        }
+    // Initialize the scanner settings object. This initialize settings with all default values.
+    let settings: PPSettings = PPSettings()
 
-        /** Allocate and present the scanning view controller */
-        let scanningViewController: UIViewController = coordinator!.cameraViewControllerWithDelegate(self)
 
-        /** You can use other presentation methods as well */
-        self.presentViewController(scanningViewController, animated: true, completion: nil)
+    /** 2. Setup the license key */
+
+    // Visit www.microblink.com to get the license key for your app
+    settings.licenseSettings.licenseKey = "N7E2CVWA-53NU6P42-4R5PPORH-EG4IDJLM-2DYMTRYX-YYID4OQ4-QQGZRDLH-PL22BO5S"
+
+
+    /**
+    * 3. Set up what is being scanned. See detailed guides for specific use cases.
+    * Here's an example for initializing MRTD and USDL scanning
+    */
+
+    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
+    let mrtdRecognizerSettings = PPMrtdRecognizerSettings()
+
+    // Add MRTD Recognizer setting to a list of used recognizer settings
+    settings.scanSettings.addRecognizerSettings(mrtdRecognizerSettings)
+
+    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
+    let usdlRecognizerSettings = PPUsdlRecognizerSettings()
+
+    // Add USDL Recognizer setting to a list of used recognizer settings
+    settings.scanSettings.addRecognizerSettings(usdlRecognizerSettings)
+
+
+    /** 4. Initialize the Scanning Coordinator object */
+
+    let coordinator: PPCoordinator = PPCoordinator(settings: settings)
+
+    return coordinator
+}
+
+@IBAction func didTapScan(sender: AnyObject) {
+
+    /** Instantiate the scanning coordinator */
+    let error: NSErrorPointer = nil
+    let coordinator:PPCoordinator?=self.coordinatorWithError(error)
+
+    /** If scanning isn't supported, present an error */
+    if coordinator == nil {
+        let messageString: String = (error.memory?.localizedDescription) ?? ""
+        UIAlertView(title: "Warning", message: messageString, delegate: nil, cancelButtonTitle: "Ok").show()
+        return
     }
+
+    /** Allocate and present the scanning view controller */
+    let scanningViewController: UIViewController = coordinator!.cameraViewControllerWithDelegate(self)
+
+    /** You can use other presentation methods as well */
+    self.presentViewController(scanningViewController, animated: true, completion: nil)
+}
 ```
 	
 ### 4. Registering for scanning events
@@ -141,64 +141,64 @@ To initiate the scanning process, first decide where in your app you want to add
 In the previous step, you instantiated `PPScanningViewController` object with a delegate object. This object gets notified on certain events in scanning lifecycle. In this example we set it to `self`. The protocol which the delegate has to implement is `PPScanDelegate` protocol. You can use the following default implementation of the protocol to get you started.
 	
 ```swift	
-    func scanningViewControllerUnauthorizedCamera(scanningViewController: UIViewController!) {
-        // Add any logic which handles UI when app user doesn't allow usage of the phone's camera
-    }
+func scanningViewControllerUnauthorizedCamera(scanningViewController: UIViewController!) {
+    // Add any logic which handles UI when app user doesn't allow usage of the phone's camera
+}
 
-    func scanningViewController(scanningViewController: UIViewController!, didFindError error: NSError!) {
-        // Can be ignored. See description of the method
-    }
+func scanningViewController(scanningViewController: UIViewController!, didFindError error: NSError!) {
+    // Can be ignored. See description of the method
+}
 
-    func scanningViewControllerDidClose(scanningViewController: UIViewController!) {
-        // As scanning view controller is presented full screen and modally, dismiss it
-        self.dismissViewControllerAnimated(true, completion: nil)
-    }
+func scanningViewControllerDidClose(scanningViewController: UIViewController!) {
+    // As scanning view controller is presented full screen and modally, dismiss it
+    self.dismissViewControllerAnimated(true, completion: nil)
+}
 
-    func scanningViewController(scanningViewController: UIViewController!, didOutputResults results: [AnyObject]!) {
+func scanningViewController(scanningViewController: UIViewController!, didOutputResults results: [AnyObject]!) {
 
-        let scanConroller : PPScanningViewController = scanningViewController as! PPScanningViewController
+    let scanConroller : PPScanningViewController = scanningViewController as! PPScanningViewController
 
-        // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
+    // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 
-        // first, pause scanning until we process all the results
-        scanConroller.pauseScanning()
+    // first, pause scanning until we process all the results
+    scanConroller.pauseScanning()
 
-        var message : String = ""
-        var title : String = ""
+    var message : String = ""
+    var title : String = ""
 
-        // Collect data from the result
-        for result in results {
-            if(result.isKindOfClass(PPMrtdRecognizerResult)) {
-                let mrtdResult : PPMrtdRecognizerResult = result as! PPMrtdRecognizerResult
-                title="MRTD"
-                message=mrtdResult.description
-            }
-            if(result.isKindOfClass(PPUsdlRecognizerResult)) {
-                let usdlResult : PPUsdlRecognizerResult = result as! PPUsdlRecognizerResult
-                title="USDL"
-                message=usdlResult.description
-            }
+    // Collect data from the result
+    for result in results {
+        if(result.isKindOfClass(PPMrtdRecognizerResult)) {
+            let mrtdResult : PPMrtdRecognizerResult = result as! PPMrtdRecognizerResult
+            title="MRTD"
+            message=mrtdResult.description
         }
-
-        //present the alert view with scanned results
-        let alertView = UIAlertView(title: title, message: message, delegate: self, cancelButtonTitle: "OK")
-        alertView.show()
+        if(result.isKindOfClass(PPUsdlRecognizerResult)) {
+            let usdlResult : PPUsdlRecognizerResult = result as! PPUsdlRecognizerResult
+            title="USDL"
+            message=usdlResult.description
+        }
     }
 
-    //    func scanningViewController<T: UIViewController where T:protocol<PPScanningViewController>>(val:T, didOutputResults results: [AnyObject]) {
+    //present the alert view with scanned results
+    let alertView = UIAlertView(title: title, message: message, delegate: self, cancelButtonTitle: "OK")
+    alertView.show()
+}
+
+//    func scanningViewController<T: UIViewController where T:protocol<PPScanningViewController>>(val:T, didOutputResults results: [AnyObject]) {
     //    }
     // dismiss the scanning view controller when user presses OK.
     
-    func alertView(alertView: UIAlertView, clickedButtonAtIndex buttonIndex: Int) {
-        self.dismissViewControllerAnimated(true, completion: nil)
-    }
+func alertView(alertView: UIAlertView, clickedButtonAtIndex buttonIndex: Int) {
+    self.dismissViewControllerAnimated(true, completion: nil)
+}
 ```
 
 ### 5. Next steps
 	
 With this performed, you've successfully integrated the scanning functionality in your app. 
 
-1. Know more about [obtaining scanning results](((URL_OBTAINING_SCANNING_RESULTS_IN_SWIFT))) in general.
+1. Know more about [obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results-in-Swift) in general.
 
 2. Jump directly to using different recognizers:
 - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer-in-Swift) for scanning Machine readable travel documents like passports, visas and ID cards

@@ -1,10 +1,10 @@
 > MyKad recognizer is responsible for scanning, decoding and parsing front side of Malaysian ID documents MyKads
 
-If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
+If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results-in-Swift) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
 Here we explain how to use MyKad recognizer, it's settings class `PPMyKadRecognizerSettings`, and result class `PPMyKadRecognizerResult` to obtain Driver's license information from the scanning results.
 
-Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift).
 
 ### Initializing the scanning of MyKad (Malysian ID) documents
 

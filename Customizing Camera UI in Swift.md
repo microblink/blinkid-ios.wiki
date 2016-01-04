@@ -27,7 +27,7 @@ To use your custom overlay with MicroBlink's camera view, you must first subclas
 This example places `PPCameraOverlayViewController` overlay on top of the camera screen.
  
 ```swift
-        let overlayViewController : PPOverlayViewController = PPOverlayViewController(nibName: "PPCameraOverlayViewController", bundle: nil)
+let overlayViewController : PPOverlayViewController = PPOverlayViewController(nibName: "PPCameraOverlayViewController", bundle: nil)
 
 // Create camera view controller
 let cameraViewController : UIViewController = coordinator.cameraViewControllerWithDelegate(self,overlayViewController: overlayViewController)
@@ -122,7 +122,7 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 10. UIViewController's method called immediately after the rotation from a given interface orientation happened
 
 	```swift
-	-func didRotateFromInterfaceOrientation(fromInterfaceOrientation: UIInterfaceOrientation)
+	func didRotateFromInterfaceOrientation(fromInterfaceOrientation: UIInterfaceOrientation)
 	```
 
 11. UIViewController's method called inside an animation block. Any changes you make to your UIView's inside this method will be animated
@@ -198,7 +198,7 @@ supportedInterfaceOrientations() -> UIInterfaceOrientationMask {
 	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPCoordinator` object with the following setting:
 
 	```swift
-    settings.setValue(false, forKey: "kPPOverlayShouldAutorotate")
+    settings.setValue(false, forKey: kPPOverlayShouldAutorotate)
 	```
 
 ## Steps for providing custom Camera Overlay View

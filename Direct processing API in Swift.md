@@ -6,20 +6,20 @@ With this feature you can solve various use cases like:
 - scanning barcodes on images in e-mail
 - etc.
 
-This guide will be essentially the same as in the ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started). It also closely follows NoCamera-sample app in the SDK repository. 
+This guide will be essentially the same as in the ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift). It also closely follows NoCamera-sample app in the SDK repository. 
 
 NoCamera-sample demo app here will present UIImagePickerController for taking full resolution photos, and then process it with MicroBlink SDK to get scanning results using Direct processing API.
 
 ### 1. Initial integration steps
 
-The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift).
 
 ### 2. Referencing header file
 
-The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started-in-Swift).
 
 ### 3. Initializing the scanning library
-	
+
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
 ```swift
