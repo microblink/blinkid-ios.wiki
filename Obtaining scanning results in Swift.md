@@ -96,3 +96,6 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 | [**Scanning and parsing US drivers licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer-in-Swift)       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
 | [**Scanning UK driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer-in-Swift)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
 | [**Scanning Malaysian ID documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer-in-Swift)               | PPMyKadRecognizerSettings      | PPMyKadRecognizerResult        |
+| [**Using PDF417 Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer-in-Swift)                      | PPdf417RecognizerSettings      | PPPdf417RecognizerResult       |
+| [**Using BarDecoderRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer-in-Swift)               | DecoderRecognizerSettings      | PPBarDecoderRecognizerResult   |
+| [**Using ZXingRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer-in-Swift)                         | PPZXingRecognizerSettings      | PPZXingRecognizerResult        |

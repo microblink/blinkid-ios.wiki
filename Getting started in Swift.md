@@ -201,10 +201,13 @@ With this performed, you've successfully integrated the scanning functionality i
 1. Know more about [obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results-in-Swift) in general.
 
 2. Jump directly to using different recognizers:
-- [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer-in-Swift) for scanning Machine readable travel documents like passports, visas and ID cards
-- [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer-in-Swift) for scanning and parsing US Driver Licenses
-- [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer-in-Swift) for scanning UK Driving Licenses
-- [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer-in-Swift) for scanning Malaysian ID documents
+    - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer-in-Swift) for scanning Machine readable travel documents like passports, visas and ID cards
+    - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer-in-Swift) for scanning and parsing US Driver Licenses
+    - [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer-in-Swift) for scanning UK Driving Licenses
+    - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer-in-Swift) for scanning Malaysian ID documents
+    - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer-in-Swift) for scanning PDF417 barcodes
+    - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer-in-Swift) for Code 39 and Code 128 1D barcodes
+    - [Using ZXing recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer-in-Swift) for all other 1D and 2D barcode types
 
 3. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI-in-Swift).
 
