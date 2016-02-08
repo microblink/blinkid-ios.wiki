@@ -15,8 +15,8 @@ The source code of the sample app can be used as the reference during the integr
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
-platform :ios, '6.0'
-pod 'PPBlinkID', '~> 1.2.0'
+platform :ios, '7.0'
+pod 'PPBlinkID', '~> 1.3.0'
 ```
 
 - Install the dependencies in your project:
@@ -39,7 +39,7 @@ open <YourProjectName>.xcworkspace
 git clone git@github.com:BlinkID/blinkid-ios.git
 ```
         
-- Copy MicroBlink.embeddedframework to your project folder.
+- Copy MicroBlink.framework and MicroBlink.bundle to your project folder.
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
