@@ -15,6 +15,10 @@ In your next steps:
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
     - [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer) for scanning UK Driving Licenses
     - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer) for scanning Malaysian ID documents
+    - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
+    - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
+    - [Using ZXing recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
+    - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
     
 4. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
 

@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 1.2.0'
+pod 'PPBlinkID', '~> 1.3.0'
 ```
 
 - Install the dependencies in your project:
@@ -39,7 +39,7 @@ open <YourProjectName>.xcworkspace
 git clone git@github.com:BlinkID/blinkid-ios.git
 ```
         
-- Copy MicroBlink.embeddedframework to your project folder.
+- Copy MicroBlink.framework and MicroBlink.bundle to your project folder.
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
@@ -222,6 +222,7 @@ For next steps, you will either want to:
     - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
+    - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
     
 3. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
 
