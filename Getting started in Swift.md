@@ -73,7 +73,7 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
 
     /** 0. Check if scanning is supported */
 
-    if (PPCoordinator.isScanningUnsupported(error)) {
+    if (PPCoordinator.isScanningUnsupportedForCameraType(PPCameraType.Back, error: error)) {
         return nil;
     }
 
