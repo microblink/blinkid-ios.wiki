@@ -141,20 +141,20 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
 In the previous step, you instantiated `PPScanningViewController` object with a delegate object. This object gets notified on certain events in scanning lifecycle. In this example we set it to `self`. The protocol which the delegate has to implement is `PPScanDelegate` protocol. You can use the following default implementation of the protocol to get you started.
 	
 ```swift	
-func scanningViewControllerUnauthorizedCamera(scanningViewController: UIViewController!) {
+func scanningViewControllerUnauthorizedCamera(scanningViewController: UIViewController) {
     // Add any logic which handles UI when app user doesn't allow usage of the phone's camera
 }
 
-func scanningViewController(scanningViewController: UIViewController!, didFindError error: NSError!) {
+func scanningViewController(scanningViewController: UIViewController, didFindError error: NSError) {
     // Can be ignored. See description of the method
 }
 
-func scanningViewControllerDidClose(scanningViewController: UIViewController!) {
+func scanningViewControllerDidClose(scanningViewController: UIViewController) {
     // As scanning view controller is presented full screen and modally, dismiss it
     self.dismissViewControllerAnimated(true, completion: nil)
 }
 
-func scanningViewController(scanningViewController: UIViewController!, didOutputResults results: [AnyObject]!) {
+func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult]) {
 
     let scanConroller : PPScanningViewController = scanningViewController as! PPScanningViewController
 
@@ -184,10 +184,6 @@ func scanningViewController(scanningViewController: UIViewController!, didOutput
     let alertView = UIAlertView(title: title, message: message, delegate: self, cancelButtonTitle: "OK")
     alertView.show()
 }
-
-//    func scanningViewController<T: UIViewController where T:protocol<PPScanningViewController>>(val:T, didOutputResults results: [AnyObject]) {
-    //    }
-    // dismiss the scanning view controller when user presses OK.
     
 func alertView(alertView: UIAlertView, clickedButtonAtIndex buttonIndex: Int) {
     self.dismissViewControllerAnimated(true, completion: nil)
