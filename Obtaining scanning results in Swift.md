@@ -67,7 +67,7 @@ Delegate object passed to cameraViewControllerWithDelegate: method will be calle
 Scanning results are passed to a callback method:
 
 ```swift
-func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult]);
+func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult])
 ```
 
 Scanning library can output one or more `PPRecognizerResult` objects, all of which are contained in the `NSArray` results. In this callback you are responsible for handling the results.
