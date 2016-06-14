@@ -55,7 +55,7 @@ All options for presenting the Scanning view controller are possible. What matte
 Scanning view controller is created using factory method:
 
 ```swift
-let scanningViewController: UIViewController = coordinator!.cameraViewControllerWithDelegate(self)
+let scanningViewController: UIViewController = PPViewControllerFactory.cameraViewControllerWithDelegate(self, coordinator: coordinator!, error: nil)
 ```
 
 Delegate object set in this call needs to define callback methods which will be notified with different scanning events.
@@ -94,7 +94,7 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 |:------------------------------------------------------------------------------|:------------------------------:|:------------------------------:|
 | [**Scanning MRTD documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer-in-Swift)                        | PPMrtdRecognizerSettings       | PPMrtdRecognizerResult         |
 | [**Scanning and parsing US drivers licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer-in-Swift)       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
-| [**Scanning UK driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer-in-Swift)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
+| [**Scanning EU driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-EZDL-recognizer-in-Swift)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
 | [**Scanning Malaysian ID documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer-in-Swift)               | PPMyKadRecognizerSettings      | PPMyKadRecognizerResult        |
 | [**Using PDF417 Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer-in-Swift)                      | PPdf417RecognizerSettings      | PPPdf417RecognizerResult       |
 | [**Using BarDecoderRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer-in-Swift)               | DecoderRecognizerSettings      | PPBarDecoderRecognizerResult   |

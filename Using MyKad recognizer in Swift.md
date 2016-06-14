@@ -27,7 +27,7 @@ By default, `scanningViewController:didOutputResults:` callback returns results 
 Below is the sample source code which demonstrates how to collect results of MyKad scanning.
 
 ```swift
-func scanningViewController(scanningViewController: UIViewController!, didOutputResults results: [AnyObject]!) {
+func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult]) {
 
     let scanController : PPScanningViewController = scanningViewController as! PPScanningViewController
 

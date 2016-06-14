@@ -6,9 +6,9 @@ With this feature you can solve various use cases like:
 - scanning barcodes on images in e-mail
 - etc.
 
-This guide will be essentially the same as in the ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started). It also closely follows NoCamera-sample app in the SDK repository. 
+This guide will be essentially the same as in the ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started). It also closely follows DirectAPI-sample app in the SDK repository. 
 
-NoCamera-sample demo app here will present UIImagePickerController for taking full resolution photos, and then process it with MicroBlink SDK to get scanning results using Direct processing API.
+DirectAPI-sample demo app here will present UIImagePickerController for taking full resolution photos, and then process it with MicroBlink SDK to get scanning results using Direct processing API.
 
 ### 1. Initial integration steps
 
@@ -24,21 +24,15 @@ To initiate the scanning process, first decide where in your app you want to add
 
 ```objective-c
 /**
- * Method allocates and initializes the Scanning coordinator object.
- * Coordinator is initialized with settings for scanning
+ * Method allocates and initializes the coordinator object.
+ * Coordinator is initialized with settings for recognition
+ * Modify this method to include only those recognizer settings you need. This will give you optimal performance
  *
  *  @param error Error object, if scanning isn't supported
  *
  *  @return initialized coordinator
  */
 - (PPCoordinator *)coordinatorWithError:(NSError**)error {
-
-    /** 0. Check if scanning is supported */
-
-    if ([PPCoordinator isScanningUnsupported:error]) {
-        return nil;
-    }
-
 
     /** 1. Initialize the Scanning settings */
 
@@ -49,31 +43,42 @@ To initiate the scanning process, first decide where in your app you want to add
     /** 2. Setup the license key */
 
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"Enter license key here";
+    settings.licenseSettings.licenseKey = @"DD2ZSHRI-3VUZC7YS-52AY4MQX-ROSNKR7U-LS67IXF5-6ROL35C4-XX2FYPL5-AZ5MS7IM";
 
 
     /**
      * 3. Set up what is being scanned. See detailed guides for specific use cases.
-     * Here's an example for initializing MRTD and USDL scanning
+     * Remove undesired recognizers (added below) for optimal performance.
      */
 
-    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-    PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
 
-    // Add MRTD Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
+    { // Remove this if you're not using MRTD recognition
 
-    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-    PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
+        // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
+        PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
 
-    // Add USDL Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+        /** You can modify the properties of mrtdRecognizerSettings to suit your use-case */
 
+        // Add MRTD Recognizer setting to a list of used recognizer settings
+        [settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
+    }
+
+    { // Remove this if you're not using USDL recognition
+
+        // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
+        PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
+
+        /** You can modify the properties of usdlRecognizerSettings to suit your use-case */
+
+        // Add USDL Recognizer setting to a list of used recognizer settings
+        [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+    }
 
     /** 4. Initialize the Scanning Coordinator object */
 
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
-
+    // Create coordinator with delegate for recognition events
+    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings delegate:self];
+    
     return coordinator;
 }
 
@@ -127,10 +132,11 @@ To initiate the scanning process, first decide where in your app you want to add
     if (CFStringCompare((CFStringRef) mediaType, kUTTypeImage, 0) == kCFCompareEqualTo) {
         UIImage *originalImage = (UIImage *)[info objectForKey: UIImagePickerControllerOriginalImage];
 
-        // call process image
-        [self.coordinator processImage:originalImage
-                        scanningRegion:CGRectMake(0.0, 0.0, 1.0, 1.0)
-                              delegate:self];
+		//Wrap UIImage into PPImage. You can also inspect image (if necessary) and adjust orientation property.
+        PPImage *image = [PPImage imageWithUIImage:originalImage];
+
+        // Process the selected image
+        [self.coordinator processImage:image];
     }
 
     [self dismissViewControllerAnimated:YES completion:nil];
@@ -139,7 +145,9 @@ To initiate the scanning process, first decide where in your app you want to add
 
 ### 4. Registering for scanning events
 
-The same as in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+Similar to scanning events described in ["Getting Started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
+
+The difference is that DirectAPI uses `PPCoordinatorDelegate`, while out scanner uses `PPScanningDelegate`.
 
 ### Conclusion
 
@@ -149,4 +157,4 @@ In essence, this API consists of two steps:
 
 1) Initialization of the scanner. 
 
-2) Call of `processImage:scanningRegion:delegate` method for each `UIImage` you have.
+2) Call of `processImage:` method for each `UIImage` or `CMSampleBufferRef` you have.

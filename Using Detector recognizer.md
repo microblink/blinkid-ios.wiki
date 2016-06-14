@@ -6,74 +6,116 @@ Here we explain how to use Detector recognizer, it's settings class `PPDetectorR
 
 Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
 
-### Initializing Detector recognizer
+## Initializing Detector recognizer
 
-To activate Detector Recognizer, you need to create `PPDetectorRecognizerSettings` and add it to RecognizerSettings array. When creating `PPDetectorRecognizerSettings`, you need to initialize it with already prepared `PPDetectorSettings`. Check the chapter r for more information about available detectors and how to configure them.
+#### Initializing PPDecodingInfo
 
-You can use the following code snippet to create DetectorRecognizerSettings and add it to RecognizerSettings array:
-
-private RecognizerSettings[] setupSettingsArray() {
-    DetectorRecognizerSettings sett = new DetectorRecognizerSettings(setupDetector());
-
-    // now add sett to recognizer settings array that is used to configure
-    // recognition
-    return new RecognizerSettings[] { sett };
-}
-Please note that snippet above assumes existance of method setupDetector() which returns a fully configured DetectorSettings as explained in chapter Detection settings and results.
-
+To initialize detector we must start with most specific part of it which is `PPDecodingInfo`. Each `PPDecodingInfo` represents one part of document which will dewarped and returned to user. It's property `CGRect location` specifies the rectangular location which will be returned, while property `CGFloat dewarpedHeight` defines the height of returned dewarped images (in pixels).
+Below is the sample source code which initializes one entry.
 ```objective-c
-
+//Location is attributes are expressed as portions of document's total width and height.
+//Entry initialized below  returns whole document.
+PPDecodingInfo *decodingInfo = [[PPDecodingInfo alloc] initWithLocation:CGRectMake(0.0, 0.0, 1.0, 1.0) dewarpedHeight:700 uniqueId:@"MRTD"];
 ```
 
-### Retrieving results
+#### Initializing PPDocumentSpecification
 
+`PPDocumentSpecifation` describes a document which is being detected by `PPDocumentDetectorSettings`. Each specification describes one document type (i.e. A4 paper, ID card, Cheque, etc.). If you need specific parts of documents, `PPDocumentSpecifation` should also contain NSArray of `PPDecodingInfo` objects that describe those specific parts.
+Below is sample code for creating a single PPDocumentSpecification
 ```objective-c
+PPDocumentSpecification *documentSpecification = [[PPDocumentSpecification] newFromPreset:PPDocumentPresetId1Card];
+//set desired decoding info
+[documentSpecification setDecodingInfo:@[decodingInfo1, decodingInfo2]];
+
+//adjust specification properties to your need
+
+// Sets portrait scale of document
+// Portrait scale defines minimum (scale - tolerance) and maximum (scale + tolerance) size of scanned document as a portion of input image.
+documentSpecification.portraitScale = PPMakeScale(0.8,0.2);
+
+
+documentSpecification.xRange = PPMakeRange ()
 ```
 
-## Detection settings and results
+#### Initializing PPDetectorSettings
 
-### Detection of documents with Machine Readable Zone
+Final step of using Detector Recognizer is initializing one of `PPDetectorSettings` subclasses: `PPDocumentDetectorSettings`, `PPMrtdDetectorSettings` or `PPMultiDetectorSettings`.
 
-This section discusses how to use MRTD detector to perform detection of Machine Readable Zones used in various Machine Readable Travel Documents (MRTDs - ID cards and passports). This detector is used internally in [Machine Readable Travel Documents recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer) to perform detection of Machine Readable Zone (MRZ) prior performing OCR and data extraction.
+`PPDocumentDetectorSettings` is used for detecting and decoding various types of documents.
 
-#### Setting up MRTD detector
+`PPMrtdDetectorSettings` is used for detecting and decoding MRTD zone on ID's.
 
-To use MRTD detector, you need to create `PPMrtdDetectorSettings` and give it to appropriate recognizer. You can use following snippet to perform that:
+`PPMultiDetectorSettings` is a special detector which is used only where more than one of other detectors are used. It doesn't do anything by itself, it just contains array of other detectors.
 
+Below is a sample code demonstrating initialization of `PPDetectorSettings`.
 ```objective-c
-PPDocumentDecodingInfo *mrtdInfo = [[PPDocumentDecodingInfo alloc] init];
-[mrtdInfo addEntry:[[PPDocumentDecodingInfoEntry alloc] initWithLocation:CGRectMake(0.0, 0.0, 1.0, 1.0) dewarpedHeight:700]];
+// Document detector
+PPDocumentDetectorSettings *documentDetectorSettings = [[PPDocumentDetectorSettings alloc] initWithNumStableDetectionsThreshold:1];
 
+// Add created PPDocumentSpecification classes to list of specifications
+[documentDetectorSettings setDocumentSpecifications:@[specification]];
+
+// MRTD detector
+// Use previously created PPDocumentDecodingInfo as mrtdInfo
 PPMrtdDetectorSettings *mrtdDetectorSettings = [[PPMrtdDetectorSettings alloc] initWithDocumentDecodingInfo:mrtdInfo];
 
-// with following setter you can control whether you want to detect
-// machine readable zone only or full travel document
-mrtdDetectorSettings.detectFullDocument = NO;
+// since we need to use both MRTD and Document Detectors, we need to wrap them in Multi detector
+PPMultiDetectorSettings *multiDetectorSettings = [[PPMultiDetectorSettings alloc] initWithSettingsArray:@[documentDetectorSettings, mrtdDetectorSettings]];
+multiDetectorSettings.allowMultipleResults = YES;
+
+// Wrap it all in PPDetectorRecognizerSettings and add it to scanSettings
+PPDetectorRecognizerSettings *detectorRecognizerSettings = [[PPDetectorRecognizerSettings alloc] initWithDetectorSettings:multiDetectorSettings];
+[settings.scanSettings addRecognizerSettings:detectorRecognizerSettings];
 ```
 
-As you can see from the snippet, MRTDDetectorSettings can be tweaked with following methods:
+## Retrieving Detector recognizer results
 
+There are 2 types of results to be caught: `PPDetectorResult` which contains location of detected object on image and `PPImageMetadata` which contains dewarped image defined in `PPDecodingInfo`.
+Below is a sample code demonstrating retrieving detection location.
 ```objective-c
-detectFullDocument(BOOL)
+- (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
+              didOutputResults:(NSArray *)results {
+
+    for (PPRecognizerResult* result in results) {
+
+        // Check if detector result is outputted
+        if ([result isKindOfClass:[PPDetectorRecognizerResult class]]) {
+            PPDetectorRecognizerResult *detectorRecognizerResult = (PPDetectorRecognizerResult *)result;
+            PPQuadDetectorResult *quadResult = nil;
+            
+            // PPQuadDetectorResult contains rectangle of located object
+            if ([detectorRecognizerResult.detectorResult isKindOfClass:[PPQuadDetectorResult class]]) {
+                quadResult = (PPQuadDetectorResult *)detectorRecognizerResult;
+            }
+            
+            // PPMultiDetectorResult can also contain PPQuadDetectorResult
+            if ([detectorRecognizerResult.detectorResult isKindOfClass:[PPMultiDetectorResult class]]) {
+                PPMultiDetectorResult *multiResult = (PPMultiDetectorResult *)detectorRecognizerResult;
+                for (PPDetectorResult *result in multiResult.detectorResults) {
+                    if ([detectorRecognizerResult.detectorResult isKindOfClass:[PPQuadDetectorResult class]]) {
+                        quadResult = (PPQuadDetectorResult *)detectorRecognizerResult;
+                    }
+                }
+            }
+			NSLog(@"%@", [quadResult.detectionLocation toPointsArray]);
+        }
+    }
+}
 ```
 
-This method allows you to enable detection of full Machine Readable Travel Documents. The position of the document is calculated from location of detected Machine Readable Zone. If this is set to false (default), then only location of Machine Readable Zone will be returned.
+Below is a sample code demonstrating retrieving dewarped image of detected object decoding info.
+```objective-c
+- (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController didOutputMetadata:(PPMetadata *)metadata {
 
-#### Obtaining MRTD detection result
-
-MRTD detector produces `PPMrtdDetectorResult` objects. You can use `isKindOfClass:` method to check if obtained `PPDetectorResult` is instance of `PPMrtdDetectorResult` class. See the following snippet for an example:
-
-
-The available getters of `PPMrtdDetectorResults` are as follows:
-
-### Detection of documents with Document Detector
-
-#### Setting up of Document Detector
-
-#### Obtaining document detection result
-
-### Combining detectors with MultiDetector
-
-#### Setting up Multi Detector
-
-#### Obtaining results from Multi Detector
+    // Check if metadata obtained is image
+    if ([metadata isKindOfClass:[PPImageMetadata class]]) {
+        PPImageMetadata *imageMetadata = (PPImageMetadata *)metadata;
+        
+        // Check if outputted image is specified by desired PPDocumentDecodingInfoEntry
+        if ([imageMetadata.name isEqualToString:uniqueDecodingInfoId]) {
+            UIImage *image = imageMetadata.image;
+            // Do what you like with dewarped image
+        }
+    }
+}
+```

@@ -39,7 +39,7 @@ Below is the sample source code which demonstrates how to collect results of USD
 
 ```objective-c
 - (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
-              didOutputResults:(NSArray *)results {
+              didOutputResults:(NSArray<PPRecognizerResult *> *)results {
 
     // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 

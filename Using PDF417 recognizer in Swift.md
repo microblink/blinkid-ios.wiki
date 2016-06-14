@@ -39,7 +39,7 @@ settings.scanSettings.addRecognizerSettings(pdf417RecognizerSettings)
 Below is the sample source code which collects results of PDF417 barcode scanning.
 
 ```swift
-    func scanningViewController(scanningViewController: UIViewController!, didOutputResults results: [AnyObject]!) {
+    func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult]) {
 
     let scanConroller : PPScanningViewController = scanningViewController as! PPScanningViewController
 

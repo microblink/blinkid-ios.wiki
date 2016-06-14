@@ -55,7 +55,7 @@ All options for presenting the Scanning view controller are possible. What matte
 Scanning view controller is created using factory method:
 
 ```objective-c
-UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
 ```
 
 Delegate object set in this call needs to define callback methods which will be notified with different scanning events.
@@ -67,8 +67,8 @@ Delegate object passed to cameraViewControllerWithDelegate: method will be calle
 Scanning results are passed to a callback method:
 
 ```objective-c
-- (void)scanningViewController:(UIViewController<PPScanningViewController>*)scanningViewController
-              didOutputResults:(NSArray*)results; 
+- (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
+              didOutputResults:(NSArray<PPRecognizerResult *> *)results; 
 ```
 
 Scanning library can output one or more `PPRecognizerResult` objects, all of which are contained in the `NSArray` results. In this callback you are responsible for handling the results.
@@ -95,8 +95,10 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 |:------------------------------------------------------------------------------|:------------------------------:|:------------------------------:|
 | [**Scanning MRTD documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer)                        | PPMrtdRecognizerSettings       | PPMrtdRecognizerResult         |
 | [**Scanning and parsing US drivers licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer)       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
-| [**Scanning UK driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
+| [**Scanning EU driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
 | [**Scanning Malaysian ID documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer)               | PPMyKadRecognizerSettings      | PPMyKadRecognizerResult        |
 | [**Using PDF417 Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer)                      | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
 | [**Using BarDecoderRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer)               | PPBarDecoderRecognizerSettings | PPBarDecoderRecognizerResult   |
 | [**Using ZXingRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer)                         | PPZXingRecognizerSettings      | PPZXingRecognizerResult        |
+| [**Using BlinkOcrRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer)                        | PPBlinkOcrRecognizerSettings   | PPBlinkOcrRecognizerResult     |
+| [**Using Detector Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer)                  | PPDetectorSettings             | PPDetectorResult               |

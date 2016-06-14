@@ -10,13 +10,15 @@ The source code of the sample app can be used as the reference during the integr
 
 #### Using CocoaPods
 
+- If you wish to use version v1.4.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+
 - Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
 
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 1.3.0'
+pod 'PPBlinkID', '~> 2.0.0'
 ```
 
 - Install the dependencies in your project:
@@ -69,11 +71,11 @@ import MicroBlink
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
 ```swift
-func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
+    func coordinatorWithError(error: NSErrorPointer) -> PPCameraCoordinator? {
 
     /** 0. Check if scanning is supported */
 
-    if (PPCoordinator.isScanningUnsupportedForCameraType(PPCameraType.Back, error: error)) {
+    if (PPCameraCoordinator.isScanningUnsupportedForCameraType(PPCameraType.Back, error: error)) {
         return nil;
     }
 
@@ -92,25 +94,38 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
 
     /**
     * 3. Set up what is being scanned. See detailed guides for specific use cases.
-    * Here's an example for initializing MRTD and USDL scanning
+    * Remove undesired recognizers (added below) for optimal performance.
     */
 
-    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-    let mrtdRecognizerSettings = PPMrtdRecognizerSettings()
+    do { // Remove this if you're not using MRTD recognition
 
-    // Add MRTD Recognizer setting to a list of used recognizer settings
-    settings.scanSettings.addRecognizerSettings(mrtdRecognizerSettings)
+        // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
+        let mrtdRecognizerSettings = PPMrtdRecognizerSettings()
+			
+        /** You can modify the properties of mrtdRecognizerSettings to suit your use-case */
 
-    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-    let usdlRecognizerSettings = PPUsdlRecognizerSettings()
+        // tell the library to get full image of the document. Setting this to YES makes sense just if
+        // settings.metadataSettings.dewarpedImage = YES, otherwise it wastes CPU time.
+        mrtdRecognizerSettings.dewarpFullDocument = false;
 
-    // Add USDL Recognizer setting to a list of used recognizer settings
-    settings.scanSettings.addRecognizerSettings(usdlRecognizerSettings)
+        // Add MRTD Recognizer setting to a list of used recognizer settings
+        settings.scanSettings.addRecognizerSettings(mrtdRecognizerSettings)
+    }
 
+    do { // Remove this if you're not using USDL recognition
 
+        // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
+        let usdlRecognizerSettings = PPUsdlRecognizerSettings()
+
+        /** You can modify the properties of usdlRecognizerSettings to suit your use-case */
+
+        // Add USDL Recognizer setting to a list of used recognizer settings
+        settings.scanSettings.addRecognizerSettings(usdlRecognizerSettings)
+    }
+		
     /** 4. Initialize the Scanning Coordinator object */
 
-    let coordinator: PPCoordinator = PPCoordinator(settings: settings)
+    let coordinator: PPCameraCoordinator = PPCameraCoordinator(settings: settings)
 
     return coordinator
 }
@@ -119,7 +134,7 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
 
     /** Instantiate the scanning coordinator */
     let error: NSErrorPointer = nil
-    let coordinator:PPCoordinator?=self.coordinatorWithError(error)
+    let coordinator = self.coordinatorWithError(error)
 
     /** If scanning isn't supported, present an error */
     if coordinator == nil {
@@ -129,7 +144,7 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCoordinator? {
     }
 
     /** Allocate and present the scanning view controller */
-    let scanningViewController: UIViewController = coordinator!.cameraViewControllerWithDelegate(self)
+    let scanningViewController: UIViewController = PPViewControllerFactory.cameraViewControllerWithDelegate(self, coordinator: coordinator!, error: nil)
 
     /** You can use other presentation methods as well */
     self.presentViewController(scanningViewController, animated: true, completion: nil)
@@ -199,7 +214,7 @@ With this performed, you've successfully integrated the scanning functionality i
 2. Jump directly to using different recognizers:
     - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer-in-Swift) for scanning Machine readable travel documents like passports, visas and ID cards
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer-in-Swift) for scanning and parsing US Driver Licenses
-    - [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer-in-Swift) for scanning UK Driving Licenses
+    - [Using EUDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-EZDL-recognizer-in-Swift) for scanning UK Driving Licenses
     - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer-in-Swift) for scanning Malaysian ID documents
     - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer-in-Swift) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer-in-Swift) for Code 39 and Code 128 1D barcodes

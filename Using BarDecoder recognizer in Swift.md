@@ -44,7 +44,7 @@ settings.scanSettings.addRecognizerSettings(barDecoderRecognizerSettings);
 Below is the sample source code which collects results of barcode scanning with BarDecoder recognizer.
 
 ```swift
-func scanningViewController(scanningViewController: UIViewController!, didOutputResults results: [AnyObject]!) {
+func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult]) {
 
     let scanConroller : PPScanningViewController = scanningViewController as! PPScanningViewController
 

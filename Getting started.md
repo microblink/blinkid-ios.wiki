@@ -10,13 +10,15 @@ The source code of the sample app can be used as the reference during the integr
 
 #### Using CocoaPods
 
+- If you wish to use version v1.4.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+
 - Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
 
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 1.3.0'
+pod 'PPBlinkID', '~> 2.0.0'
 ```
 
 - Install the dependencies in your project:
@@ -72,16 +74,17 @@ To initiate the scanning process, first decide where in your app you want to add
 /**
  * Method allocates and initializes the Scanning coordinator object.
  * Coordinator is initialized with settings for scanning
+ * Modify this method to include only those recognizer settings you need. This will give you optimal performance
  *
  *  @param error Error object, if scanning isn't supported
  *
  *  @return initialized coordinator
  */
-- (PPCoordinator *)coordinatorWithError:(NSError**)error {
+- (PPCameraCoordinator *)coordinatorWithError:(NSError**)error {
 
     /** 0. Check if scanning is supported */
 
-    if ([PPCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
+    if ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
 
@@ -118,7 +121,7 @@ To initiate the scanning process, first decide where in your app you want to add
 
     /** 4. Initialize the Scanning Coordinator object */
 
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+    PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
 
     return coordinator;
 }
@@ -127,7 +130,7 @@ To initiate the scanning process, first decide where in your app you want to add
 
     /** Instantiate the scanning coordinator */
     NSError *error;
-    PPCoordinator *coordinator = [self coordinatorWithError:&error];
+    PPCameraCoordinator *coordinator = [self coordinatorWithError:&error];
 
     /** If scanning isn't supported, present an error */
     if (coordinator == nil) {
@@ -142,7 +145,7 @@ To initiate the scanning process, first decide where in your app you want to add
     }
 
     /** Allocate and present the scanning view controller */
-    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+    UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
 
     /** You can use other presentation methods as well */
     [self presentViewController:scanningViewController animated:YES completion:nil];
@@ -151,7 +154,7 @@ To initiate the scanning process, first decide where in your app you want to add
 	
 ### 4. Registering for scanning events
 	
-In the previous step, you instantiated `PPScanningViewController` object with a delegate object. This object gets notified on certain events in scanning lifecycle. In this example we set it to `self`. The protocol which the delegate has to implement is `PPScanDelegate` protocol. You can use the following default implementation of the protocol to get you started.
+In the previous step, you instantiated `PPScanningViewController` object with a delegate object. This object gets notified on certain events in scanning lifecycle. In this example we set it to `self`. The protocol which the delegate has to implement is `PPScanningDelegate` protocol. You can use the following default implementation of the protocol to get you started.
 	
 ```objective-c	
 - (void)scanningViewControllerUnauthorizedCamera:(UIViewController<PPScanningViewController> *)scanningViewController {
@@ -217,7 +220,7 @@ For next steps, you will either want to:
 2. Jump directly to using different recognizers:
     - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer) for scanning Machine readable travel documents like passports, visas and ID cards
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
-    - [Using UKDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-UKDL-recognizer) for scanning UK Driving Licenses
+    - [Using EUDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer) for scanning UK Driving Licenses
     - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer) for scanning Malaysian ID documents
     - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
