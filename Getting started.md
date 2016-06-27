@@ -34,8 +34,9 @@ open <YourProjectName>.xcworkspace
 ```
     
 #### Integration without CocoaPods
+- If you wish to use version v1.4.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
 
-- [Download](https://github.com/BlinkID/blinkid-ios/archive/master.zip) BlinkID SDK to your filesystem, or clone this git repository. Do that by running:
+- Clone this git repository. Do that by running:
 
 ```shell
 git clone git@github.com:BlinkID/blinkid-ios.git
