@@ -12,6 +12,7 @@
     - [Using ZXing Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer)
     - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer)
     - [Using OCR Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer)
+	- [Using Templating API](https://github.com/BlinkID/blinkid-ios/wiki/Using-Templating-API)
 - [Using Direct Processing API](https://github.com/BlinkID/blinkid-ios/wiki/Direct-processing-API)
 - [Customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI)
 - [Upgrading from older versions](https://github.com/BlinkID/blinkid-ios/wiki/Transition-guide)

@@ -228,6 +228,7 @@ For next steps, you will either want to:
     - [Using ZXing recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
     - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
     - [Using OCR recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer) for generic OCR on images.
+	- [Using Templating API](https://github.com/BlinkID/blinkid-ios/wiki/Using-Templating-API) for scanning custom documents.
     
 3. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
 
