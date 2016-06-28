@@ -18,7 +18,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 2.0.0'
+pod 'PPBlinkID', '~> 2.1.0'
 ```
 
 - Install the dependencies in your project:
@@ -35,10 +35,12 @@ open <YourProjectName>.xcworkspace
     
 #### Integration without CocoaPods
 
-- [Download](https://github.com/BlinkID/blinkid-ios/archive/master.zip) BlinkID SDK to your filesystem, or clone this git repository. Do that by running:
+- If you wish to clone version v1.4.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+
+- [Download](https://github.com/BlinkID/blinkid-ios/releases) latest release or clone this git repository. To clone, run the following shell command:
 
 ```shell
-git clone git@github.com:BlinkID/blinkid-ios.git
+git clone git@github.com:BlinkOCR/blinkocr-ios.git
 ```
         
 - Copy MicroBlink.framework and MicroBlink.bundle to your project folder.
