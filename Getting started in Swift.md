@@ -10,7 +10,13 @@ The source code of the sample app can be used as the reference during the integr
 
 #### Using CocoaPods
 
-- If you wish to use version v1.4.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+- If you wish to use version v1.4.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+```shell
+brew install git-lfs
+git lfs install
+```
+
+- **Be sure to restart your console after installing Git LFS**
 
 - Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
 
@@ -18,7 +24,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 2.1.0'
+pod 'PPBlinkID', '~> 2.2.0'
 ```
 
 - Install the dependencies in your project:
@@ -35,7 +41,13 @@ open <YourProjectName>.xcworkspace
     
 #### Integration without CocoaPods
 
-- If you wish to clone version v1.4.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+- If you wish to use version v1.4.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+```shell
+brew install git-lfs
+git lfs install
+```
+
+- **Be sure to restart your console after installing Git LFS**
 
 - [Download](https://github.com/BlinkID/blinkid-ios/releases) latest release or clone this git repository. To clone, run the following shell command:
 
