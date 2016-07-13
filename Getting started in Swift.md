@@ -228,7 +228,7 @@ With this performed, you've successfully integrated the scanning functionality i
 2. Jump directly to using different recognizers:
     - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer-in-Swift) for scanning Machine readable travel documents like passports, visas and ID cards
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer-in-Swift) for scanning and parsing US Driver Licenses
-    - [Using EUDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-EZDL-recognizer-in-Swift) for scanning UK Driving Licenses
+    - [Using EUDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer-in-Swift) for scanning UK Driving Licenses
     - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer-in-Swift) for scanning Malaysian ID documents
     - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer-in-Swift) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer-in-Swift) for Code 39 and Code 128 1D barcodes

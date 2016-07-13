@@ -95,8 +95,7 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 |:------------------------------------------------------------------------------|:------------------------------:|:------------------------------:|
 | [**Scanning MRTD documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer)                        | PPMrtdRecognizerSettings       | PPMrtdRecognizerResult         |
 | [**Scanning and parsing US drivers licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer)       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
-| [**Scanning EU driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer)                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
-| [**Scanning Malaysian ID documents**](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer)               | PPMyKadRecognizerSettings      | PPMyKadRecognizerResult        |
+| [**Scanning EU driving licenses**](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer)                   | PPEudlRecognizerSettings       | PPEudlRecognizerResult         |
 | [**Using PDF417 Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer)                      | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
 | [**Using BarDecoderRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer)               | PPBarDecoderRecognizerSettings | PPBarDecoderRecognizerResult   |
 | [**Using ZXingRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer)                         | PPZXingRecognizerSettings      | PPZXingRecognizerResult        |

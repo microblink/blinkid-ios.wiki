@@ -234,7 +234,7 @@ For next steps, you will either want to:
     - [Using MRTD recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MRTD-recognizer) for scanning Machine readable travel documents like passports, visas and ID cards
     - [Using USDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer) for scanning and parsing US Driver Licenses
     - [Using EUDL recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer) for scanning UK Driving Licenses
-    - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer) for scanning Malaysian ID documents
+    - [Using other BlinkID recognizers](https://github.com/BlinkID/blinkid-ios/wiki/Using-BlinkID-recognizers) for scanning other supported documents
     - [Using PDF417 recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
