@@ -24,7 +24,7 @@ git lfs install
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 2.2.0'
+pod 'PPBlinkID', '~> 2.2.1'
 ```
 
 - Install the dependencies in your project:
@@ -56,7 +56,7 @@ git clone git@github.com:BlinkOCR/blinkocr-ios.git
         
 - Copy MicroBlink.framework and MicroBlink.bundle to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
+- In your Xcode project, open the Project navigator. Drag MicroBlink.framework and MicroBlink.bundle files to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
 
