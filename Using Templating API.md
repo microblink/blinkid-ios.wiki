@@ -13,7 +13,15 @@ After document has been detected, it will be recognized. This is done in followi
 
 - the detector produces a `PPDetectorResult` which contains one or more detection locations.
 - based on array of `PPDecodingInfo`'s that were defined as part of concrete `PPDetectorSettings`, for each element of array following is performed:
-    - location defined in `PPDecodingInfo` is dewarped to image of height defined within `PPDecodingInfo`
+    - location defined in `PPDecodingInfo` is dewarped to image of height defined within `PPDecodingInfo`.
+	For example take this image:
+	![PPDecodingInfo location](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/PPDecodingInfo_location.jpeg)
+	Location of `PPDecodingInfo` containing surname would be
+	```objective-c
+	CGRectMake(292.0/1024.0, 145.0/645.0, 355.0/1024.0, 65.0/645.0);
+	//OR
+	CGRectMake(0.28, 0.22, 0.33, 0.1);
+	```
     - a parser group that has same name/uniqueId as current `PPDecodingInfo` is searched and if it is found, optimal OCR settings for all parsers from that parser group is calculated
     - using optimal OCR settings OCR is performaed on the dewarped image
     - finally, OCR result is parsed with each parser from that parser group
@@ -40,6 +48,39 @@ Based on `PPTemplatingRecognizerResult` (superclass of `PPBlinkOcrRecognizerResu
 - (void)setDecodingInfoSet:(NSArray<PPDecodingInfo*> *)decodingInfos forClassifierResult:(NSString *)classifierResult;
 ```
 
+## Additional tips
+
+It can be hard fine-tuning the exact location of each `PPDecodingInfo` but outputting each image that is sent to our OCR engine can help.
+To enable this feature [this](https://github.com/BlinkID/blinkid-ios/blob/master/MicroBlink.framework/Headers/PPMetadataSettings.h#L81) needs to be set to `YES` before initializing your `PPCoordinator`. Sample code below shows how this can be done:
+```objective-c
+/** 1. Initialize the Scanning settings */
+    
+    // Initialize the scanner settings object. This initialize settings with all default values.
+    PPSettings *settings = [[PPSettings alloc] init];
+    settings.metadataSettings.debugMetadata.debugOcrInputFrame = YES;
+	
+	/** 2. Setup the license key */
+	// Add your license key here, like in our sample applications
+	
+	/** 3. Set up what is being scanned. See detailed guides for specific use cases. */
+	// Add your recognizers here, like in our sample applications
+	
+	/** 4. Initialize the Scanning Coordinator object */
+	PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
+```
+
+The images will then be outputted to `scanningViewController:didOutputMetadata:` callback in your [`PPScanningDelegate`](https://github.com/BlinkID/blinkid-ios/blob/master/MicroBlink.framework/Headers/PPScanningDelegate.h).
+Below is sample code demonstrating how to fetch these images:
+```objective-c
+- (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
+             didOutputMetadata:(PPMetadata *)metadata {
+    if ([metadata isKindOfClass:[PPImageMetadata class]]) {
+        PPImageMetadata *imageMetadata = (PPImageMetadata *)metadata;
+		// Fetch the image
+		UIImage *ocrInputImage = imageMetadata.image;
+    }
+}
+```
 ## How to obtain recognition results?
 
 Just like when using `PPBlinkOcrRecognizer` recognizer in segment scan mode, same principles apply here (guide is available [here](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer). You use the same approach as discussed in Obtaining results from BlinkOCR recognizer. Just keep in mind to use parser group names that are equal to decoding info names. Templating-sample app is available on GitHub for detailed example.
