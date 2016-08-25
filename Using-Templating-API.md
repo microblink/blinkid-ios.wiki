@@ -51,7 +51,7 @@ Based on `PPTemplatingRecognizerResult` (superclass of `PPBlinkOcrRecognizerResu
 ## Additional tips
 
 It can be hard fine-tuning the exact location of each `PPDecodingInfo` but outputting each image that is sent to our OCR engine can help.
-To enable this feature [this](https://github.com/BlinkID/blinkid-ios/blob/master/MicroBlink.framework/Headers/PPMetadataSettings.h#L81) needs to be set to `YES` before initializing your `PPCoordinator`. Sample code below shows how this can be done:
+To enable this feature [this property](https://github.com/BlinkID/blinkid-ios/blob/master/MicroBlink.framework/Headers/PPMetadataSettings.h#L81) needs to be set to `YES` before initializing your `PPCoordinator`. Sample code below shows how this can be done:
 ```objective-c
 /** 1. Initialize the Scanning settings */
     
