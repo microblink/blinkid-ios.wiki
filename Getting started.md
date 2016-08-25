@@ -40,7 +40,14 @@ open <YourProjectName>.xcworkspace
 ```
     
 #### Integration without CocoaPods
-- If you wish to use version v1.4.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+
+-[Download](https://github.com/BlinkID/blinkid-ios/releases) latest release (Download .zip or .tar.gz file starting with BlinkID. DO NOT download Source Code as GitHub does not fully support Git LFS)
+
+OR
+
+Clone this git repository:
+
+- If you wish to clone version v1.4.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
 ```shell
 brew install git-lfs
 git lfs install
@@ -48,7 +55,7 @@ git lfs install
 
 - **Be sure to restart your console after installing Git LFS**
 
-- [Download](https://github.com/BlinkID/blinkid-ios/releases) latest release or clone this git repository. To clone, run the following shell command:
+- To clone, run the following shell command:
 
 ```shell
 git clone git@github.com:BlinkOCR/blinkocr-ios.git
