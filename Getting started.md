@@ -24,7 +24,7 @@ git lfs install
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 2.2.1'
+pod 'PPBlinkID', '~> 2.3.0'
 ```
 
 - Install the dependencies in your project:
@@ -58,7 +58,7 @@ git lfs install
 - To clone, run the following shell command:
 
 ```shell
-git clone git@github.com:BlinkOCR/blinkocr-ios.git
+git clone git@github.com:BlinkID/blinkid-ios.git
 ```
         
 - Copy MicroBlink.framework and MicroBlink.bundle to your project folder.

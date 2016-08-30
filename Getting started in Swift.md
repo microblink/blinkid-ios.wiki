@@ -24,7 +24,7 @@ git lfs install
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', '~> 2.2.1'
+pod 'PPBlinkID', '~> 2.3.0'
 ```
 
 - Install the dependencies in your project:
@@ -173,7 +173,7 @@ To initiate the scanning process, first decide where in your app you want to add
 	
 ### 4. Registering for scanning events
 	
-In the previous step, you instantiated `PPScanningViewController` object with a delegate object. This object gets notified on certain events in scanning lifecycle. In this example we set it to `self`. The protocol which the delegate has to implement is `PPScanDelegate` protocol. You can use the following default implementation of the protocol to get you started.
+In the previous step, you instantiated `PPScanningViewController` object with a delegate object. This object gets notified on certain events in scanning lifecycle. In this example we set it to `self`. The protocol which the delegate has to implement is `PPScanningDelegate` protocol. You can use the following default implementation of the protocol to get you started.
 	
 ```swift	
 func scanningViewControllerUnauthorizedCamera(scanningViewController: UIViewController) {
