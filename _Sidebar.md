@@ -7,7 +7,7 @@
     - [Using EUDL Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-EUDL-recognizer)
     - [Using USDL Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-USDL-recognizer)
         - [Keys for accessing USDL data](https://github.com/BlinkID/blinkid-ios/wiki/USDL-Keys)
-      [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer)
+    - [Using MyKad recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-MyKad-recognizer)
     - [Using PDF417 Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer)
     - [Using BarDecoder Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer)
     - [Using ZXing Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer)
