@@ -16,8 +16,6 @@ brew install git-lfs
 git lfs install
 ```
 
-- **Be sure to restart your console after installing Git LFS**
-
 - Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
 
 - Copy and paste the following lines into the TextEdit window:  
@@ -41,19 +39,15 @@ open <YourProjectName>.xcworkspace
     
 #### Integration without CocoaPods
 
--[Download](https://github.com/BlinkID/blinkid-ios/releases) latest release (Download .zip or .tar.gz file starting with BlinkID. DO NOT download Source Code as GitHub does not fully support Git LFS)
+- [Download](https://github.com/BlinkID/blinkid-ios/releases) latest release (Download .zip or .tar.gz file starting with BlinkID. 
 
-OR
+> Note: DO NOT download Source Code as GitHub does not fully support Git LFS)
 
-Clone this git repository:
-
-- If you wish to clone version v1.4.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+- Besides downloading, you can clone this git repository. You need to install [Git Large File Storage](https://git-lfs.github.com) by running these commands:
 ```shell
 brew install git-lfs
 git lfs install
 ```
-
-- **Be sure to restart your console after installing Git LFS**
 
 - To clone, run the following shell command:
 
@@ -65,16 +59,13 @@ git clone git@github.com:BlinkID/blinkid-ios.git
 
 - In your Xcode project, open the Project navigator. Drag MicroBlink.framework and MicroBlink.bundle files to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
-![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
+![Adding MicroBlink.framework and MicroBlink.bundle to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
 	- libc++.tbd
 	- libiconv.tbd
 	- Accelerate.framework
-	- AVFoundation.framework
-	- AudioToolbox.framework
-	- CoreMedia.framework
 
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/02%20-%20Add%20Libraries.jpg)
 	

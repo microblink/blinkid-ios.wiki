@@ -83,10 +83,16 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 	func cameraViewController(cameraViewController: UIViewController!, didPublishProgress progress: Float)
 	```
 
-4. Camera view reports the status of the object detection. Scanning status contain information about whether the scan was successful, whether the user holds the device too far from the object, whether the angles was too high, or the object isn't seen on the camera in it's entirety. If the object was found, the corner points of the object are returned.
+4. Camera view reports the status of the object detection. Scanning status contain information 
+ about whether the scan was successful, whether the user holds the device too far from 
+ the object, whether the angles was too high, or the object isn't seen on the camera in 
+ it's entirety. If the object was found, the corner points of the object are returned.
+ 
+ Coordinate system of points returned corresponds to overlay view (meaning, [0,0] is the 
+ origin of the overlay view, [width, height] is the size of overlay view)
 
 	```swift
-	func cameraViewController(cameraViewController: UIViewController!, didFindLocation cornerPoints: [AnyObject]!, withStatus status: PPDetectionStatus)
+	func cameraViewController(_ cameraViewController: UIViewController!, didFinishDetectionWith result: PPDetectorResult)
 	```
 					  
 5. Camera view reports obtained OCR result. Besides the OCR result itself, we get the ID of the result so we can distinguish consecutive results of the same area on the image
@@ -195,10 +201,23 @@ supportedInterfaceOrientations() -> UIInterfaceOrientationMask {
 
 	Camera View Controller can rotate if pushed on a rotatable UINavigationController, presented in UIPageViewController, or presented modally in PageSheet or FormSheet presentation styles.
 
-	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPCoordinator` object with the following setting:
+	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPSettings` object with the following setting:
 
 	```swift
-    settings.setValue(false, forKey: kPPOverlayShouldAutorotate)
+	settings.uiSettings.autorotateOverlay = false
+	```
+	
+	Also, you should provide the orientation mask which defines supported orientations by the Camera View Controller. You do that by using the following methods:
+	
+	```swift
+	// After you initialize the Camera View Controlller..
+    let scanningViewController: UIViewController = PPViewControllerFactory.cameraViewController...
+
+    // Configure it for autorotation
+    if let scanningVC = scanningViewController as? PPScanningViewController {
+        scanningVC.autorotate = true
+        scanningVC.supportedOrientations = UIInterfaceOrientationMask.all.rawValue
+    }
 	```
 
 ## Steps for providing custom Camera Overlay View
