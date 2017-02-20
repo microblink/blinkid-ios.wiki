@@ -21,8 +21,11 @@ git lfs install
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
-platform :ios, '7.0'
-pod 'PPBlinkID', '~> 2.5.1'
+platform :ios, '8.0'
+
+target 'TargetName' do
+  pod 'PPBlinkID', '~> 2.6.0'
+end
 ```
 
 - Install the dependencies in your project:
