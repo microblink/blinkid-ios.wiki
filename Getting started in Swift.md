@@ -26,7 +26,7 @@ git lfs install
 platform :ios, '8.0'
 
 target 'TargetName' do
-  pod 'PPBlinkID', '~> 2.7.0'
+  pod 'PPBlinkID', '~> 2.7.1'
 end
 ```
 
