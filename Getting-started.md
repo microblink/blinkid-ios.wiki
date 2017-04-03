@@ -42,6 +42,15 @@ open <YourProjectName>.xcworkspace
     
 #### Integration without CocoaPods
 
+### Video tutorial
+Step by step guide how to start BlinkID in Xcode 8. A tutorial flows from git clone to successfully deployed demo application on iOS device with real-time screen mirroring. Application demo contains simple use of MRTD recognizer with Croatian ID card.
+<p align="center" >
+  <a href="https://vimeo.com/209569569" target="_blank">
+    <img src="https://i.vimeocdn.com/video/625143514.webp?mw=960&mh=540" alt="Video tutorial" />
+  </a>
+  <a href="https://vimeo.com/209569569" target="_blank">Watch on Vimeo</a>
+</p>
+
 - [Download](https://github.com/BlinkID/blinkid-ios/releases) latest release (Download .zip or .tar.gz file starting with BlinkID. 
 
 > Note: DO NOT download Source Code as GitHub does not fully support Git LFS)
