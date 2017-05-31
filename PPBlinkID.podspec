@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
   
   s.name        = "PPBlinkID"
-  s.version     = "2.8.0"
+  s.version     = "2.9.0"
   s.summary     = "A delightful component for barcode scanning"
   s.homepage    = "http://microblink.com"
   
@@ -31,7 +31,7 @@ Pod::Spec.new do |s|
 
   s.source      = { 
         :git => 'https://github.com/BlinkID/blinkid-ios.git', 
-        :tag => 'v2.8.0'
+        :tag => 'v2.9.0'
   }
 
   s.platform     = :ios
@@ -43,6 +43,6 @@ Pod::Spec.new do |s|
   s.ios.requires_arc = false
   s.ios.vendored_frameworks = 'MicroBlink.framework'
   s.ios.frameworks = 'Accelerate', 'AVFoundation', 'AudioToolbox', 'AssetsLibrary', 'CoreMedia'
-  s.ios.libraries = 'c++', 'iconv'
+  s.ios.libraries = 'c++', 'iconv', 'z'
 
 end

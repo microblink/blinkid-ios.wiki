@@ -26,7 +26,7 @@ git lfs install
 platform :ios, '8.0'
 
 target 'TargetName' do
-  pod 'PPBlinkID', '~> 2.8.0'
+  pod 'PPBlinkID', '~> 2.9.0'
 end
 ```
 
@@ -68,11 +68,16 @@ git clone git@github.com:BlinkOCR/blinkocr-ios.git
 
 - In your Xcode project, open the Project navigator. Drag MicroBlink.framework and MicroBlink.bundle files to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
-![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
+![Adding MicroBlink.framework to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
+
+- Since Microblink.framework is a dynamic framework, you also need to add it to embedded binaries section in General settings of your target.
+
+![Adding MicroBlink.framework to embedded binaries](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/03%20-%20Embed%20Binaries.png)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
 	- libc++.tbd
+    - libz.tbd
 	- libiconv.tbd
 	- Accelerate.framework
 	- AVFoundation.framework
@@ -112,7 +117,7 @@ To initiate the scanning process, first decide where in your app you want to add
     /** 2. Setup the license key */
 
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = "N7E2CVWA-53NU6P42-4R5PPORH-EG4IDJLM-2DYMTRYX-YYID4OQ4-QQGZRDLH-PL22BO5S"
+    settings.licenseSettings.licenseKey = "<your license key here>"
 
 
     /**
