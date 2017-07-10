@@ -16,6 +16,7 @@
 	- [Using Templating API](https://github.com/BlinkID/blinkid-ios/wiki/Using-Templating-API)
 - [Using Direct Processing API](https://github.com/BlinkID/blinkid-ios/wiki/Direct-processing-API)
 - [Customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI)
+- [Creating customized framework](https://github.com/BlinkID/blinkid-ios/wiki/Creating-customized-build)
 - [Upgrading from older versions](https://github.com/BlinkID/blinkid-ios/wiki/Transition-guide)
 
 
