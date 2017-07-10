@@ -44,41 +44,6 @@ mrtdRecognizerSettings.mrtdRoi = CGRectMake(0.0, 0.52, 1.0, 0.18);
 mrtdRecognizerSettings.detectMachineReadableZonePosition = false;
 
 /**
- * If YES, MrtdRecognizer will return MRTD results even if they are not parsed.
- *
- * Default NO.
- *
- * Setting this to YES will give you the chance to parse MRZ result, if Mrtd recognizer wasn't
- * successful in parsing (this can happen since MRZ isn't always formatted accoring to ICAO Document 9303 standard.
- * @see http://www.icao.int/Security/mrtd/pages/Document9303.aspx
- *
- * When YES, MrtdRecognizerResult will be returned with isParsed property set to NO, and with rawOcrLayout property set
- * to the PPOcrLayout object which was the result of the OCR process.
- *
- * However, you should be careful when this property is set to YES, since obtained OcrLayout can contain OCR errors (for example
- * (0 <-> O, 2 <-> Z, etc.). If you set this to YES, then you need to perform your own parsing and error correction.
- *
- * If you set this to YES, we suggest the following approach in your result callback
- *
- *    - obtain mrtdResult
- *    - if [mrtdResult isParsed]
- *        - present result and return
- *    - else if mrtdResult can be parsed with your custom parsing algorithm
- *        - present your custom results and return
- *    - else continue scanning since MRTD result cannot be parsed at all
- */
-mrtdRecognizerSettings.allowUnparsedResults = false;
-
-/**
- * Set this to YES to allow obtaining of results with incorrect check digits.
- * This flag will be taken into account only if Machine Readable Zone has been successfully parsed because only in that case check digits can be examined.
- * 
- * Default: NO.
- */
-mrtdRecognizerSettings.allowUnverifiedResults = true;
-
-
-/**
  * If YES, and detectMachineReadableZonePosition is YES, MRTD recognizer will determine the position of the whole
  * MRTD document, based on the position of the machine readable zone.
  *
