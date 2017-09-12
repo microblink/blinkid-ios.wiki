@@ -19,7 +19,7 @@ In your next steps:
     - [Using BarDecoder recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
     - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
-    - [Using OCR recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer) for generic OCR on images.
+    - [Using OCR recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Barcode-recognizer) for generic OCR on images.
     
 4. Know more about [customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI).
 

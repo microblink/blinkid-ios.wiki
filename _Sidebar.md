@@ -12,13 +12,14 @@
     - [Using BarDecoder Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer)
     - [Using ZXing Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer)
     - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer)
-    - [Using OCR Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer)
-	- [Using Templating API](https://github.com/BlinkID/blinkid-ios/wiki/Using-Templating-API)
+    - [Using BlinkInput OCR Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-BlinkInput-OCR-recognizer)
+    - [Using Barcode Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Barcode-recognizer)
+    - [Using Templating API](https://github.com/BlinkID/blinkid-ios/wiki/Using-Templating-API)
 - [Using Direct Processing API](https://github.com/BlinkID/blinkid-ios/wiki/Direct-processing-API)
 - [Customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI)
 - [Creating customized framework](https://github.com/BlinkID/blinkid-ios/wiki/Creating-customized-build)
 - [Upgrading from older versions](https://github.com/BlinkID/blinkid-ios/wiki/Transition-guide)
-
+- [Troubleshoot](https://github.com/BlinkID/blinkid-ios/wiki/Troubleshoot)
 
 ### Wiki for Swift
 
@@ -35,3 +36,4 @@
 - [Using Direct Processing API](https://github.com/BlinkID/blinkid-ios/wiki/Direct-processing-API-in-Swift)
 - [Customizing Camera UI](https://github.com/BlinkID/blinkid-ios/wiki/Customizing-Camera-UI-in-Swift)
 - [Upgrading from older versions](https://github.com/BlinkID/blinkid-ios/wiki/Transition-guide)
+- [Troubleshoot](https://github.com/BlinkID/blinkid-ios/wiki/Troubleshoot)
