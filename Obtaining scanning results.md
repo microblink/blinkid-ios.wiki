@@ -99,5 +99,5 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 | [**Using PDF417 Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-PDF417-recognizer)                      | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
 | [**Using BarDecoderRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-BarDecoder-recognizer)               | PPBarDecoderRecognizerSettings | PPBarDecoderRecognizerResult   |
 | [**Using ZXingRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-ZXing-recognizer)                         | PPZXingRecognizerSettings      | PPZXingRecognizerResult        |
-| [**Using BlinkOcrRecognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer)                        | PPBlinkOcrRecognizerSettings   | PPBlinkOcrRecognizerResult     |
+| [**Using BlinkOcrRecognizer**](((URL_OCR_RECOGNIZER)))                        | PPBlinkOcrRecognizerSettings   | PPBlinkOcrRecognizerResult     |
 | [**Using Detector Recognizer**](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer)                  | PPDetectorSettings             | PPDetectorResult               |
