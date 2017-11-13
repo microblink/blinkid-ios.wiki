@@ -1,4 +1,4 @@
-This documents describes how to customize the UI of the camera screen.
+This document describes how to customize the UI of the camera screen.
 
 Note: BlinkID SDK comes with default camera UI which is specifically implemented and tweaked for the best user experience, as well as for best scanning results. Think carefully before deciding to implement Custom UI, consult this documentation to get the idea which features are supported, and [contact MicroBlink support](http://help.microblink.com) for any questions.
 
@@ -6,17 +6,17 @@ Note: BlinkID SDK comes with default camera UI which is specifically implemented
 
 Overlay View Controller is an abstract class for all overlay views placed on top MicroBlink's Camera View Controller.
 
-It's responsibility is to provide meaningful and useful interface for the user to interact with.
+Its responsibility is to provide a meaningful and useful interface for the user to interact with.
  
 Typical actions which need to be allowed to the user are:
 
-- intuitive and meaniningful way to guide the user through scanning process. This is usually done by presenting a "viewfinder" in which the user need to place the scanned object
+- intuitive and meaningful way to guide the user through the scanning process. This is usually done by presenting a "viewfinder" in which the user needs to place the scanned object
 - a way to cancel the scanning, typically with a "cancel" or "back" button
 - a way to power on and off the light (i.e. "torch") button
  
 BlinkID SDK always provides it's own default implementation of the Overlay View Controller for every specific use. Your implementation should closely mimic the default implementation as it's the result of thorough testing with end users. Also, it closely matches the underlying scanning technology. 
 
-For example, the scanning technology usually gives results very fast after the user places the device's camera in the expected way above the scanned object. This means a progress bar for the scan is not particularly useful to the user. The majority of time the user spends on positioning the device's camera correctly. That's just an example which demonstrates careful decision making behind default camera overlay view.
+For example, the scanning technology usually gives results very fast after the user places the device's camera in the expected way above the scanned object. This means a progress bar for the scan is not particularly useful to the user. The majority of the time the user spends on positioning the device's camera correctly. That's just an example which demonstrates careful decision making behind default camera overlay view.
 
 Sample apps in the development package contain `PPCameraOverlayViewController` class, an example of custom overlay view implementation.
 
@@ -51,7 +51,7 @@ As with any view controller, you are responsible for specifying UI elements and 
 
 CameraViewController is a Container view controller to the PPOverlayViewController instances. For more about Container View Controllers, read official Apple [View Controller Programming Guide].
 
-Also, each instance of PPOverlayViewController and it's subclasses has access to the Container View Controller.
+Also, each instance of PPOverlayViewController and its subclasses has access to the Container View Controller.
 
 ```objective-c
 
@@ -85,17 +85,10 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 			  didPublishProgress:(float)progress;
 	```
 
-4. Camera view reports the status of the object detection. Scanning status contain information 
- about whether the scan was successful, whether the user holds the device too far from 
- the object, whether the angles was too high, or the object isn't seen on the camera in 
- it's entirety. If the object was found, the corner points of the object are returned.
- 
- Coordinate system of points returned corresponds to overlay view (meaning, [0,0] is the 
- origin of the overlay view, [width, height] is the size of overlay view)
+4. Camera view reports the status of the object detection. Scanning status contains information about whether the scan was successful, whether the user holds the device too far from the object, whether the angles were too high, or the object isn't seen on the camera in its entirety. If the object was found, the corner points of the object are returned. The coordinate system of points returned corresponds to overlay view (meaning, [0,0] is the origin of the overlay view, [width, height] is the size of overlay view).
 
 	```objective-c
-	- (void)cameraViewController:(UIViewController<PPScanningViewController> *)cameraViewController
-	didFinishDetectionWithResult:(PPDetectorResult *)result;
+	- (void)cameraViewController:(UIViewController<PPScanningViewController> *)cameraViewController didFinishDetectionWithResult:(PPDetectorResult *)result;
 	```
 					  
 5. Camera view reports obtained OCR result. Besides the OCR result itself, we get the ID of the result so we can distinguish consecutive results of the same area on the image
@@ -150,19 +143,19 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 
 Overlay View Controller also needs to notify CameraViewController on certain events. Those are events specified by `PPOverlayContainerViewController` protocol. 
 
-Notification sent when Overlay View Controller wants to close camera, for example, by pressing Cancel button.
+Notification sent when Overlay View Controller wants to close camera, for example, by pressing the Cancel button.
 
 ```objective-c
 - (void)overlayViewControllerWillCloseCamera:(PPOverlayViewController*)overlayViewController;
 ```
 
-Overlay View Controller should ask it's delegete if it's necessary to display Torch (Light) button. Torch button is not necessary if the device doesn't support torch mode (e.g. iPad devices).
+Overlay View Controller should ask its delegate if it's necessary to display Torch (Light) button. Torch button is not necessary if the device doesn't support torch mode (e.g. iPad devices).
 
 ```objective-c
 - (BOOL)overlayViewControllerShouldDisplayTorch:(PPOverlayViewController*)overlayViewController;
 ```
 
-Overlay View Controller must notify it's delegete to set the torch mode to On or Off
+Overlay View Controller must notify it's delegate to set the torch mode to On or Off
 
 ```objective-c
 - (void)overlayViewController:(id)overlayViewController
@@ -177,13 +170,13 @@ Overlay View Controller should know if it's presented modally or on navigation v
 - (BOOL)isPresentedModally;
 ```
 
-Overlay View Controller can ask it's delegete about the status of Torch
+Overlay View Controller can ask it's delegate about the status of Torch
 
 ```objective-c
 - (BOOL)isTorchOn;
 ```
 
-Overlay View Controller can get Video Capture Preview Layer object from it's delegete.
+Overlay View Controller can get Video Capture Preview Layer object from it's delegate.
 
 ```objective-c
 - (AVCaptureVideoPreviewLayer*)getPreviewLayer;
@@ -191,7 +184,7 @@ Overlay View Controller can get Video Capture Preview Layer object from it's del
 
 ### 3. Handling orientation changes
 
-Overlay View Controller supports a mechanism which can rotate the UI independently of Camera View Controller. This makes crating the interface in which the Camera View Controller doesn't rotate, while the overlay on top of does, which eliminates awkward camera preview rotation. This approach is similar to Apple's implementation of the Camera App. 
+Overlay View Controller supports a mechanism which can rotate the UI independently of Camera View Controller. This makes creating the interface in which the Camera View Controller doesn't rotate, while the overlay on top of does, which eliminates awkward camera preview rotation. This approach is similar to Apple's implementation of the Camera App. 
 
 In general, there are two options for handling orientation changes. 
 
@@ -230,7 +223,7 @@ In general, there are two options for handling orientation changes.
 
 ## Steps for providing custom Camera Overlay View
 
-1. Create a subclass of `PPOverlayViewController`. You can use XIB for user interface, or create UI from code.
+1. Create a subclass of `PPOverlayViewController`. You can use XIB for the user interface, or create UI from code.
 
 2. See if there are any events received from `CameraViewController` which you need to handle for your UI hierarchy
 
@@ -238,7 +231,7 @@ In general, there are two options for handling orientation changes.
 
 	If you have a Cancel button in your view, don't forget to call `overlayViewControllerWillCloseCamera:` method on overlay's delegate object when cancel is pressed. 
 
-	If you have Torch button, dont forget to check if Torch should be displayed by using `overlayViewControllerShouldDisplayTorch:` method, and to report new torch state with `overlayViewController:willSetTorch:` method. 
+	If you have Torch button, don't forget to check if Torch should be displayed by using `overlayViewControllerShouldDisplayTorch:` method, and to report new torch state with `overlayViewController:willSetTorch:` method. 
 
 4. Handle orientation changes
 
