@@ -24,7 +24,7 @@ git lfs install
 platform :ios, '8.0'
 
 target 'TargetName' do
-  pod 'PPBlinkID', '~> 2.16.0'
+  pod 'PPBlinkID', '~> 2.16.1'
 end
 ```
 
@@ -42,9 +42,11 @@ open <YourProjectName>.xcworkspace
     
 #### Integration without CocoaPods
 
-DO NOT download Source Code as GitHub does not fully support Git LFS)
+- [Download](https://github.com/BlinkID/blinkid-ios/releases) latest release (Download .zip or .tar.gz file starting with BlinkID. 
 
-- You need to install [Git Large File Storage](https://git-lfs.github.com) by running these commands:
+> Note: DO NOT download Source Code as GitHub does not fully support Git LFS)
+
+- Besides downloading, you can clone this git repository. You need to install [Git Large File Storage](https://git-lfs.github.com) by running these commands:
 ```shell
 brew install git-lfs
 git lfs install
