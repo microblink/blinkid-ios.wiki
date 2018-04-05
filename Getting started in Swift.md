@@ -26,7 +26,7 @@ git lfs install
 platform :ios, '8.0'
 
 target 'TargetName' do
-  pod 'PPBlinkID', '~> 2.16.1'
+  pod 'PPBlinkID', '~> 2.17.0'
 end
 ```
 
@@ -99,33 +99,37 @@ import MicroBlink
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
 ```swift
-func coordinatorWithError(error: NSErrorPointer) -> PPCameraCoordinator? {
+    func coordinatorWithError(error: NSErrorPointer) -> PPCameraCoordinator? {
 
     /** 0. Check if scanning is supported */
 
-    if (PPCameraCoordinator.isScanningUnsupported(for: PPCameraType.back, error: error)) {
+    if (PPCameraCoordinator.isScanningUnsupported(for: PPCameraType.Back, error: error)) {
         return nil;
     }
+
 
     /** 1. Initialize the Scanning settings */
 
     // Initialize the scanner settings object. This initialize settings with all default values.
     let settings: PPSettings = PPSettings()
 
+
     /** 2. Setup the license key */
 
     // Visit www.microblink.com to get the license key for your app
     settings.licenseSettings.licenseKey = "<your license key here>"
 
+
     /**
     * 3. Set up what is being scanned. See detailed guides for specific use cases.
     * Remove undesired recognizers (added below) for optimal performance.
     */
+
     do { // Remove this if you're not using MRTD recognition
 
         // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
         let mrtdRecognizerSettings = PPMrtdRecognizerSettings()
-
+			
         /** You can modify the properties of mrtdRecognizerSettings to suit your use-case */
 
         // tell the library to get full image of the document. Setting this to YES makes sense just if
@@ -146,8 +150,9 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCameraCoordinator? {
         // Add USDL Recognizer setting to a list of used recognizer settings
         settings.scanSettings.add(usdlRecognizerSettings)
     }
-
+		
     /** 4. Initialize the Scanning Coordinator object */
+
     return PPCameraCoordinator(settings: settings)
 }
 
@@ -168,7 +173,7 @@ func coordinatorWithError(error: NSErrorPointer) -> PPCameraCoordinator? {
     let scanningViewController: UIViewController = PPViewControllerFactory.cameraViewControllerWithDelegate(self, coordinator: coordinator!, error: nil)
 
     /** You can use other presentation methods as well */
-    self.present(scanningViewController, animated: true, completion: nil)
+    self.presentViewController(scanningViewController, animated: true, completion: nil)
 }
 ```
 	
@@ -187,29 +192,29 @@ func scanningViewController(scanningViewController: UIViewController, didFindErr
 
 func scanningViewControllerDidClose(scanningViewController: UIViewController) {
     // As scanning view controller is presented full screen and modally, dismiss it
-    self.dismiss(animated: true, completion: nil)
+    self.dismissViewControllerAnimated(true, completion: nil)
 }
 
 func scanningViewController(scanningViewController: UIViewController?, didOutputResults results: [PPRecognizerResult]) {
 
-    let scanController : PPScanningViewController = scanningViewController as! PPScanningViewController
+    let scanConroller : PPScanningViewController = scanningViewController as! PPScanningViewController
 
     // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 
     // first, pause scanning until we process all the results
-    scanController.pauseScanning()
+    scanConroller.pauseScanning()
 
     var message : String = ""
     var title : String = ""
 
     // Collect data from the result
     for result in results {
-        if(result.isKind(of: PPMrtdRecognizerResult.self)) {
+        if(result.isKindOfClass(PPMrtdRecognizerResult)) {
             let mrtdResult : PPMrtdRecognizerResult = result as! PPMrtdRecognizerResult
             title="MRTD"
             message=mrtdResult.description
         }
-        if(result.isKind(of: PPUsdlRecognizerResult.self)) {
+        if(result.isKindOfClass(PPUsdlRecognizerResult)) {
             let usdlResult : PPUsdlRecognizerResult = result as! PPUsdlRecognizerResult
             title="USDL"
             message=usdlResult.description
@@ -217,7 +222,12 @@ func scanningViewController(scanningViewController: UIViewController?, didOutput
     }
 
     //present the alert view with scanned results
-    self.present(UIAlertController(title: title, message: message, preferredStyle: .alert), animated: true)
+    let alertView = UIAlertView(title: title, message: message, delegate: self, cancelButtonTitle: "OK")
+    alertView.show()
+}
+    
+func alertView(alertView: UIAlertView, clickedButtonAtIndex buttonIndex: Int) {
+    self.dismissViewControllerAnimated(true, completion: nil)
 }
 ```
 

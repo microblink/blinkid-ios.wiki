@@ -6,7 +6,7 @@ Note: BlinkOCR SDK comes with default camera UI which is specifically implemente
 
 Overlay View Controller is an abstract class for all overlay views placed on top MicroBlink's Camera View Controller.
 
-It's responsibility is to provide meaningful and useful interface for the user to interact with.
+Its responsibility is to provide meaningful and useful interface for the user to interact with.
  
 Typical actions which need to be allowed to the user are:
 
