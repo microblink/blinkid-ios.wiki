@@ -2,7 +2,7 @@
 
 If you completed [Obtaining scanning results](https://github.com/BlinkID/blinkid-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
-Here we explain how to use MyKad recognizer, it's settings class `PPMyKadRecognizerSettings`, and result class `PPMyKadRecognizerResult` to obtain Driver's license information from the scanning results.
+Here we explain how to use MyKad recognizer, it's settings class `PPMyKadFrontRecognizerSettings`, and result class `PPMyKadFrontRecognizerResult` to obtain Driver's license information from the scanning results.
 
 Back to ["Getting started" guide](https://github.com/BlinkID/blinkid-ios/wiki/Getting-started).
 
@@ -14,7 +14,7 @@ Below is the sample source code which initializes the scanning for Malaysian ID 
 // 3. ************* Setup Scan Settings **************/
 
 // To specify we want to perform MyKad (Malysian ID document) recognition, initialize the MyKad recognizer settings
-PPMyKadRecognizerSettings *mykadRecognizerSettings = [[PPMyKadRecognizerSettings alloc] init];
+PPMyKadFrontRecognizerSettings *mykadRecognizerSettings = [[PPMyKadFrontRecognizerSettings alloc] init];
 
 // Add MyKad Recognizer setting to a list of used recognizer settings
 [settings.scanSettings addRecognizerSettings:mykadRecognizerSettings];
@@ -22,7 +22,7 @@ PPMyKadRecognizerSettings *mykadRecognizerSettings = [[PPMyKadRecognizerSettings
 
 ### Retrieving results
 
-By default, `scanningViewController:didOutputResults:` callback returns results as a `PPRecognizerResults` object. When the instance of this result is of type `PPMyKadRecognizerResult`, this means we got the result of MyKad scanning and parsing.
+By default, `scanningViewController:didOutputResults:` callback returns results as a `PPRecognizerResults` object. When the instance of this result is of type `PPMyKadFrontRecognizerResult`, this means we got the result of MyKad scanning and parsing.
 
 Below is the sample source code which demonstrates how to collect results of MyKad scanning.
 
@@ -39,10 +39,10 @@ Below is the sample source code which demonstrates how to collect results of MyK
     for (PPRecognizerResult* result in results) {
 
         // Check if result is MyKad result
-        if ([result isKindOfClass:[PPMyKadRecognizerResult class]]) {
+        if ([result isKindOfClass:[PPMyKadFrontRecognizerResult class]]) {
 
-            // Cast result to PPMyKadRecognizerResult
-            PPMyKadRecognizerResult *myKadResult = (PPMyKadRecognizerResult *)result;
+            // Cast result to PPMyKadFrontRecognizerResult
+            PPMyKadFrontRecognizerResult *myKadResult = (PPMyKadFrontRecognizerResult *)result;
 
             // For accessing owner full name, use property ownerFullName
             NSLog(@"Full name: %@", myKadResult.ownerFullName);
